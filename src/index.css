@@ -1,0 +1,1810 @@
+:root{
+  --primary:#7CFC00; --secondary:#0e7490; --accent:#facc15; --deep:#02141a; --glow:rgba(124,252,0,.55);
+  --ink:#f2f7f4; --muted:rgba(232,242,238,.74);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#01090c;color:var(--ink);overflow-x:hidden}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+img{user-select:none}
+
+/* ---------- Nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:2rem;
+  padding:.6rem clamp(1rem,4vw,3rem);
+  background:linear-gradient(180deg,rgba(1,10,13,.9),rgba(1,10,13,0));backdrop-filter:blur(4px)}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:900;letter-spacing:.16em;color:var(--ink);text-decoration:none}
+.logo span:last-child{color:#7CFC00}
+.logo__mark{width:34px;height:34px;border-radius:50%;background:#060a06;border:2px solid #7CFC00;display:grid;place-items:center;box-shadow:0 0 18px rgba(124,252,0,.5)}
+.logo__mark svg{width:20px;height:20px}
+.nav nav{display:flex;gap:1.7rem;margin-left:auto}
+.nav nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;letter-spacing:.05em}
+.nav nav a:hover{color:#7CFC00}
+.nav__tools{display:flex;gap:.5rem}
+.nav__tools button{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:.38rem .85rem;font-weight:700;font-size:.85rem;background:rgba(0,0,0,.45)}
+.nav__tools button:hover{border-color:#7CFC00;color:#7CFC00}
+
+/* ---------- Hero shell ---------- */
+.hero{position:relative;height:100svh;min-height:0;display:grid;align-items:center;overflow:hidden;isolation:isolate;
+  grid-template-columns:minmax(290px,390px) minmax(0,1fr) minmax(255px,320px);
+  grid-template-rows:minmax(0,1fr);
+  gap:clamp(.5rem,2vw,2.2rem);padding:4.4rem clamp(4rem,5vw,5.5rem) 6.4rem;
+  --char-h:min(72svh,740px,calc(100svh - 185px));
+  --dial:clamp(96px,16svh,136px);
+  background:
+    radial-gradient(900px 620px at 54% 40%,color-mix(in srgb,var(--glow) 26%,transparent),transparent 64%),
+    radial-gradient(1300px 850px at 50% 115%,color-mix(in srgb,var(--secondary) 55%,#000),transparent 66%),
+    linear-gradient(165deg,#06222b 0%,#03161d 48%,#010a0e 100%);
+  transition:background 1s ease}
+.hero__grid{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.28;
+  background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.4px);background-size:24px 24px;
+  mask-image:radial-gradient(78% 78% at 50% 45%,#000,transparent)}
+
+/* ---------- Dark animated atmosphere ---------- */
+.atmosphere{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.atmosphere__glow{position:absolute;left:54%;top:42%;width:72vmin;height:72vmin;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--glow) 34%,transparent),transparent 66%);
+  animation:glowPulse 7s ease-in-out infinite;transition:background 1s ease}
+@keyframes glowPulse{0%,100%{opacity:.65;scale:1}50%{opacity:1;scale:1.09}}
+.mist{position:absolute;width:120vmax;height:46vmax;border-radius:50%;filter:blur(60px);opacity:.5;
+  background:radial-gradient(ellipse at center,rgba(180,220,225,.16),rgba(120,170,180,.05) 55%,transparent 72%)}
+.mist--a{left:-35vmax;bottom:-24vmax;animation:mistDriftA 46s ease-in-out infinite alternate}
+.mist--b{right:-40vmax;bottom:-18vmax;opacity:.4;animation:mistDriftB 58s ease-in-out infinite alternate}
+.mist--c{left:8vmax;top:-30vmax;opacity:.3;animation:mistDriftA 72s ease-in-out infinite alternate-reverse}
+@keyframes mistDriftA{from{transform:translate3d(0,0,0)}to{transform:translate3d(16vmax,-4vmax,0)}}
+@keyframes mistDriftB{from{transform:translate3d(0,0,0)}to{transform:translate3d(-14vmax,-6vmax,0)}}
+.wisp{position:absolute;width:56vmin;height:20vmin;border-radius:50%;filter:blur(46px);opacity:.35;
+  background:radial-gradient(ellipse at center,color-mix(in srgb,var(--primary) 30%,transparent),transparent 70%);
+  transition:background 1s ease}
+.wisp--a{left:16%;top:16%;animation:wispFloat 19s ease-in-out infinite alternate}
+.wisp--b{right:8%;bottom:14%;animation:wispFloat 25s ease-in-out infinite alternate-reverse}
+@keyframes wispFloat{from{transform:translate3d(0,0,0) rotate(-6deg)}to{transform:translate3d(7vmin,-5vmin,0) rotate(7deg)}}
+.atmosphere__canvas{position:absolute;inset:0}
+.atmosphere__vignette{position:absolute;inset:0;
+  background:radial-gradient(115% 90% at 50% 42%,transparent 52%,rgba(0,4,6,.72) 100%),
+             linear-gradient(180deg,rgba(0,4,6,.5),transparent 18%,transparent 82%,rgba(0,4,6,.65))}
+
+/* ---------- Giant background name (subdued, atmospheric) ---------- */
+.hero__word{position:absolute;left:54%;top:45%;z-index:1;font-weight:900;letter-spacing:.015em;
+  font-size:clamp(6rem,17vw,17rem);line-height:.9;white-space:nowrap;pointer-events:none;
+  color:rgba(255,255,255,.045);
+  -webkit-text-stroke:1.5px color-mix(in srgb,var(--primary) 17%,transparent);
+  filter:blur(1.2px);
+  animation:wordIn 1.1s cubic-bezier(.16,1,.3,1) both}
+@keyframes wordIn{from{opacity:0;letter-spacing:.2em}to{opacity:1;letter-spacing:.015em}}
+
+/* ---------- Left copy (generous breathing room) ---------- */
+.hero__copy{position:relative;z-index:4;padding:.5rem 0;min-height:0;max-height:100%}
+.hero__copy>*{animation:riseIn .8s cubic-bezier(.16,1.05,.3,1) both}
+.hero__copy>*:nth-child(2){animation-delay:.08s}.hero__copy>*:nth-child(3){animation-delay:.17s}
+.hero__copy>*:nth-child(4){animation-delay:.26s}.hero__copy>*:nth-child(5){animation-delay:.35s}
+.hero__copy>*:nth-child(6){animation-delay:.44s}
+@keyframes riseIn{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.24em;line-height:1.6;color:var(--accent)}
+.hero__copy h1{font-size:clamp(2.5rem,min(5vw,8.2svh),4.5rem);line-height:1.02;font-weight:900;font-style:italic;
+  letter-spacing:.01em;margin-top:1rem;
+  text-shadow:0 6px 30px rgba(0,0,0,.65),0 0 46px color-mix(in srgb,var(--glow) 55%,transparent)}
+.tagline{margin-top:1.25rem;color:var(--accent);font-weight:900;letter-spacing:.07em;
+  font-size:clamp(1rem,1.55vw,1.22rem);line-height:1.55}
+.desc{margin-top:1.45rem;color:var(--muted);line-height:1.8;font-size:1.02rem;max-width:37ch}
+.moves{display:flex;flex-wrap:wrap;gap:.7rem;list-style:none;margin-top:1.9rem}
+.moves li{border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:.5rem 1rem;
+  font-size:.85rem;font-weight:700;letter-spacing:.02em;background:rgba(0,0,0,.42);backdrop-filter:blur(6px)}
+.hero__badge{margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.14);
+  display:flex;align-items:baseline;gap:1.2rem;flex-wrap:wrap}
+.hero__badge span{font-size:.8rem;letter-spacing:.22em;color:var(--muted);font-weight:800}
+.hero__badge strong{font-size:1.75rem;line-height:1.2;color:var(--primary);
+  text-shadow:0 0 26px var(--glow);transition:color .8s ease}
+
+/* ---------- Stage / character ---------- */
+.stage{position:relative;z-index:2;display:grid;place-items:center;min-height:0;height:100%;max-height:100%}
+.hero--burst .stage{animation:impactShake .5s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes impactShake{
+  0%{transform:translate(0,0)}18%{transform:translate(-7px,4px)}
+  36%{transform:translate(6px,-3px)}54%{transform:translate(-4px,-2px)}
+  72%{transform:translate(3px,2px)}100%{transform:translate(0,0)}}
+.stage__halo{position:absolute;left:50%;top:44%;width:min(560px,86vw);aspect-ratio:1;translate:-50% -50%;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--glow) 42%,transparent),transparent 64%);
+  filter:blur(10px);animation:glowPulse 6s ease-in-out infinite;transition:background 1s ease}
+.stage__rings{position:absolute;inset:50% auto auto 50%;translate:-50% -52%;pointer-events:none;opacity:.5}
+.stage__rings i{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%;
+  border:1.5px dashed color-mix(in srgb,var(--primary) 55%,transparent);animation:spin 34s linear infinite}
+.stage__rings i:nth-child(1){width:500px;height:500px;opacity:.5}
+.stage__rings i:nth-child(2){width:620px;height:620px;animation-duration:52s;animation-direction:reverse;opacity:.28}
+.stage__rings i:nth-child(3){width:390px;height:390px;animation-duration:24s;opacity:.6}
+@keyframes spin{to{rotate:360deg}}
+
+.stage__char{position:relative;z-index:3;animation:charIn 1s cubic-bezier(.16,1.25,.3,1) both;will-change:transform}
+.stage__char img{display:block;height:var(--char-h);width:auto;max-width:92vw;object-fit:contain;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 93%,transparent 100%);
+  -webkit-mask-composite:source-in;
+          mask-image:linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 93%,transparent 100%);
+          mask-composite:intersect;
+  filter:drop-shadow(0 34px 44px rgba(0,0,0,.72)) drop-shadow(0 0 34px color-mix(in srgb,var(--glow) 65%,transparent));
+  animation:breathe 5.2s ease-in-out infinite}
+@keyframes charIn{
+  0%{opacity:0;scale:1.22;filter:blur(22px) brightness(2.6);translate:0 34px}
+  45%{opacity:1;filter:blur(4px) brightness(1.5)}
+  70%{scale:.985;translate:0 -4px}
+  100%{opacity:1;scale:1;filter:blur(0) brightness(1);translate:0 0}}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.004)}}
+.hero--charging .stage__char{animation:chargeShake .1s linear infinite}
+.hero--charging .stage__char img{filter:brightness(1.7) saturate(.4) drop-shadow(0 0 44px rgba(124,252,0,.95))}
+@keyframes chargeShake{0%{translate:0 0}25%{translate:4px -3px}50%{translate:-4px 3px}75%{translate:3px 4px}100%{translate:0 0}}
+
+/* Soft contact shadow + theme ground glow (no platform) */
+.stage__ground{position:absolute;left:50%;bottom:1.5%;translate:-50% 0;z-index:2;
+  width:min(520px,88vw);height:110px;pointer-events:none}
+.stage__shadow{position:absolute;inset:auto 6% 18% 6%;height:56px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.88),rgba(0,0,0,.45) 55%,transparent 75%);filter:blur(7px)}
+.stage__groundglow{position:absolute;inset:auto 0 0 0;height:92px;border-radius:50%;
+  background:radial-gradient(ellipse at center,color-mix(in srgb,var(--glow) 62%,transparent),transparent 70%);
+  filter:blur(16px);animation:glowPulse 5s ease-in-out infinite;transition:background 1s ease}
+.hero--burst .stage__groundglow{animation:groundPulse .9s ease-out both}
+@keyframes groundPulse{0%{opacity:1;scale:1.55}100%{opacity:.8;scale:1}}
+
+/* Ben silhouette during charge */
+.stage__silhouette{position:absolute;z-index:5;pointer-events:none;animation:silhouettePulse .85s ease-in-out both}
+.stage__silhouette img{display:block;height:var(--char-h);width:auto;max-width:92vw;object-fit:contain;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 93%,transparent 100%);
+  -webkit-mask-composite:source-in;
+          mask-image:linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 93%,transparent 100%);
+          mask-composite:intersect;
+  filter:brightness(2.1) saturate(.25) hue-rotate(52deg) drop-shadow(0 0 52px rgba(124,252,0,1))}
+@keyframes silhouettePulse{0%{opacity:0;scale:.92}30%{opacity:.95;scale:1.02}72%{opacity:1;scale:1.09}100%{opacity:0;scale:1.34}}
+
+/* Shockwave + burst + flash */
+.shockwave{position:absolute;left:50%;top:56%;z-index:4;pointer-events:none}
+.shockwave i{position:absolute;left:0;top:0;width:120px;height:120px;border-radius:50%;
+  border:3px solid var(--primary);box-shadow:0 0 34px var(--glow),inset 0 0 34px var(--glow);
+  translate:-50% -50%;animation:shock .95s cubic-bezier(.12,.7,.3,1) both}
+.shockwave i.shockwave--late{animation-delay:.16s;border-color:var(--accent)}
+@keyframes shock{0%{opacity:.95;scale:.25}100%{opacity:0;scale:5.6}}
+.burst{position:absolute;left:50%;top:48%;z-index:6;pointer-events:none}
+.burst span{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:var(--accent);
+  box-shadow:0 0 16px var(--primary);animation:burstFly 1s cubic-bezier(.1,.8,.3,1) both}
+@keyframes burstFly{0%{opacity:1;transform:rotate(var(--a)) translateX(0) scale(1.5)}
+  100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d)) scale(.15)}}
+.flash{position:absolute;inset:-35%;z-index:7;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 48%,#fff 0%,#d9f99d 24%,rgba(124,252,0,.6) 47%,transparent 72%)}
+.hero--charging .flash{animation:flashCharge .85s ease-out both}
+.hero--burst .flash{animation:flashOut .65s ease-out both}
+@keyframes flashCharge{0%{opacity:0}52%{opacity:.22}86%{opacity:.9}100%{opacity:1}}
+@keyframes flashOut{from{opacity:1}to{opacity:0}}
+
+/* Orbiting themed particles */
+.orbit{position:absolute;left:54%;top:46%;z-index:3;pointer-events:none}
+.orbit__item{position:absolute;color:var(--accent);font-size:1.55rem;opacity:.85;
+  text-shadow:0 0 18px var(--glow);animation:orbit 13s linear infinite;animation-delay:var(--delay)}
+@keyframes orbit{from{transform:rotate(var(--angle)) translateX(var(--radius)) rotate(calc(-1 * var(--angle)))}
+  to{transform:rotate(calc(var(--angle) + 360deg)) translateX(var(--radius)) rotate(calc(-1 * var(--angle) - 360deg))}}
+
+/* ---------- Right side: stats + dial ---------- */
+.hero__side{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:1.05rem;min-height:0;max-height:100%}
+.stats{width:100%;background:rgba(2,14,17,.8);border:1px solid rgba(255,255,255,.15);border-radius:20px;
+  padding:1.5rem 1.55rem;backdrop-filter:blur(12px);box-shadow:0 28px 56px rgba(0,0,0,.55)}
+.stats__head{display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.26em;font-weight:900;color:var(--muted)}
+.stats__head strong{color:var(--primary)}
+.stats__element{margin:.7rem 0 1.3rem;font-weight:900;color:var(--accent);letter-spacing:.06em;font-size:1.05rem}
+.stat{margin:1rem 0;animation:riseIn .6s both}
+.stat__row{display:flex;justify-content:space-between;font-size:.88rem;font-weight:700;margin-bottom:.45rem;letter-spacing:.03em}
+.stat__row strong{color:var(--primary)}
+.stat__track{height:9px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.stat__fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--secondary),var(--primary),var(--accent));
+  box-shadow:0 0 14px var(--glow);animation:fillBar 1s cubic-bezier(.16,1,.3,1) both;transform-origin:left}
+@keyframes fillBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.stats__total{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;
+  background:linear-gradient(90deg,var(--primary),var(--accent));color:#04150a;border-radius:14px;padding:.75rem 1rem}
+.stats__total span{font-size:.7rem;font-weight:900;letter-spacing:.17em}
+.stats__total strong{font-size:1.45rem}
+.stats__species{display:grid;grid-template-columns:auto 1fr;gap:.55rem .9rem;margin-top:1.3rem;font-size:.88rem;line-height:1.5}
+.stats__species span{color:var(--muted)} .stats__species strong{text-align:right}
+
+/* Omnitrix dial */
+.dial{position:relative;flex:0 0 auto;width:var(--dial);height:var(--dial);border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#2b3540,#05080a 70%);
+  border:4px solid #1c242c;box-shadow:0 20px 44px rgba(0,0,0,.65),0 0 38px rgba(124,252,0,.45),inset 0 0 26px #000;
+  transition:transform .15s}
+.dial:hover{transform:scale(1.06)} .dial:active{transform:scale(.92)}
+.dial__ring{position:absolute;inset:0;animation:spin 24s linear infinite}
+.dial__ring i{position:absolute;left:calc(50% - 3px);top:calc(50% - 7px);width:6px;height:14px;border-radius:3px;background:#46525e;transform:rotate(var(--r)) translateY(calc(var(--dial) / -2 + 13px))}
+.dial--spinning .dial__ring{animation-duration:.5s}
+.dial__face{width:59%;height:59%;border-radius:50%;background:#04150a;border:3px solid #7CFC00;
+  display:grid;place-items:center;box-shadow:0 0 28px rgba(124,252,0,.85),inset 0 0 20px rgba(124,252,0,.6)}
+.dial--spinning .dial__face{animation:spin .5s linear infinite}
+.dial__face svg{width:68%;height:68%}
+.dial__label{position:absolute;bottom:-1.45rem;left:50%;translate:-50% 0;font-size:.72rem;font-weight:900;letter-spacing:.32em;color:#7CFC00;white-space:nowrap}
+.next-up{margin-top:.75rem;color:var(--muted);font-size:.92rem}.next-up strong{color:var(--ink)}
+
+/* ---------- Arrows, roster, progress ---------- */
+.arrow{position:absolute;top:46%;z-index:8;width:48px;height:48px;border-radius:50%;font-size:2rem;line-height:1;
+  background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;transition:.2s;backdrop-filter:blur(6px)}
+.arrow:hover{background:#7CFC00;color:#04150a;transform:scale(1.12)}
+.arrow--prev{left:.55rem}.arrow--next{right:.55rem}
+.roster{position:absolute;left:50%;bottom:1rem;translate:-50% 0;z-index:8;display:flex;gap:.6rem;
+  padding:.6rem .75rem;border-radius:999px;background:rgba(1,12,15,.78);border:1px solid rgba(255,255,255,.15);
+  backdrop-filter:blur(12px);max-width:96vw;overflow-x:auto;scrollbar-width:none}
+.roster::-webkit-scrollbar{display:none}
+.roster__item{position:relative;flex:0 0 auto;width:clamp(44px,7.4svh,56px);height:clamp(44px,7.4svh,56px);border-radius:50%;overflow:visible;
+  border:3px solid rgba(255,255,255,.14);transition:.22s;background:#04141a}
+.roster__item img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;border-radius:50%;display:block;filter:saturate(.85) brightness(.88)}
+.roster__item em{position:absolute;left:50%;bottom:calc(100% + 12px);translate:-50% 4px;opacity:0;pointer-events:none;z-index:9;
+  background:#02141a;border:1px solid rgba(255,255,255,.18);color:var(--ink);font-style:normal;font-size:.76rem;
+  font-weight:700;padding:.35rem .7rem;border-radius:8px;white-space:nowrap;transition:.2s}
+.roster__item:hover em,.roster__item:focus-visible em{opacity:1;translate:-50% 0}
+.roster__item:hover{transform:translateY(-5px) scale(1.08)}
+.roster__item:hover img{filter:none}
+.roster__item.is-active{border-color:var(--c);transform:translateY(-8px) scale(1.16);box-shadow:0 0 30px var(--c)}
+.roster__item.is-active img{filter:none}
+.autobar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.1);z-index:9}
+.autobar i{display:block;height:100%;background:linear-gradient(90deg,#7CFC00,var(--accent));transition:width .06s linear}
+
+/* ---------- Sections below ---------- */
+.index-section,.lore{position:relative;padding:5.5rem clamp(1rem,5vw,4rem);
+  background:linear-gradient(180deg,#03161d,#010a0e)}
+.index-section h2,.lore h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:900;font-style:italic;letter-spacing:.01em}
+.index-section>p{color:var(--muted);margin:.9rem 0 2.6rem;line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:1.15rem}
+.card{text-align:left;border:1px solid rgba(255,255,255,.13);border-radius:20px;padding:1rem 1rem 1.2rem;overflow:hidden;
+  background:radial-gradient(340px 240px at 50% 0%,color-mix(in srgb,var(--g) 55%,transparent),transparent 72%),rgba(255,255,255,.035);
+  transition:.28s}
+.card:hover{transform:translateY(-8px);border-color:var(--c);box-shadow:0 26px 50px rgba(0,0,0,.6)}
+.card__art{display:block;height:230px;border-radius:14px;overflow:hidden;background:#020d11}
+.card__art img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.card:hover .card__art img{transform:scale(1.07)}
+.card strong{display:block;font-size:1.18rem;margin:1rem 0 .35rem}
+.card span{color:var(--muted);font-size:.87rem;line-height:1.55}
+.card em{display:block;color:var(--c);font-style:normal;font-weight:800;margin-top:.6rem;font-size:.87rem}
+.lore{display:flex;gap:2.8rem;align-items:center;
+  background:radial-gradient(760px 460px at 16% 50%,rgba(124,252,0,.16),transparent 65%),#010a0e}
+.lore__dial{flex:0 0 auto;width:174px;height:174px;border-radius:50%;display:grid;place-items:center;
+  background:#04150a;border:5px solid #7CFC00;box-shadow:0 0 64px rgba(124,252,0,.5);animation:spinSlow 14s linear infinite}
+.lore__dial svg{width:112px;height:112px}
+@keyframes spinSlow{0%,72%{rotate:0}88%,100%{rotate:360deg}}
+.lore p{color:var(--muted);line-height:1.85;max-width:68ch;margin:1.3rem 0 2rem}
+.lore__cta{background:linear-gradient(90deg,#7CFC00,#facc15);color:#04150a;font-weight:900;
+  padding:.9rem 1.7rem;border-radius:999px;box-shadow:0 14px 36px rgba(124,252,0,.32);transition:.2s}
+.lore__cta:hover{transform:translateY(-3px) scale(1.03)}
+footer{padding:2.2rem clamp(1rem,5vw,4rem);color:rgba(232,242,238,.48);font-size:.86rem;line-height:1.7;
+  border-top:1px solid rgba(255,255,255,.09);background:#01080b}
+
+/* Ben: detailed shaded vector (aliens use cinematic renders) */
+.stage__char svg{display:block;width:min(540px,88vw);height:auto;aspect-ratio:3/4;max-height:76vh;
+  filter:saturate(.8) contrast(1.1) brightness(.93) drop-shadow(0 34px 44px rgba(0,0,0,.72)) drop-shadow(0 0 34px color-mix(in srgb,var(--glow) 60%,transparent));
+  animation:breathe 5.2s ease-in-out infinite}
+.stage__silhouette svg{display:block;width:min(540px,88vw);height:auto;aspect-ratio:3/4;max-height:76vh;
+  filter:brightness(2) saturate(.3) hue-rotate(48deg) drop-shadow(0 0 52px rgba(124,252,0,1))}
+.roster__ben{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#06222b}
+.roster__ben svg{width:100%;height:100%;display:block}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1120px){
+  .hero{height:auto;min-height:100svh;grid-template-columns:1fr 1fr;grid-template-rows:auto;
+    grid-template-areas:"copy stage" "side side";padding-top:5.6rem;padding-bottom:7.2rem;
+    --char-h:min(58svh,600px)}
+  .hero__copy{grid-area:copy}.stage{grid-area:stage;min-height:0;height:auto}
+  .hero__side{grid-area:side;flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .stats{max-width:540px;flex:1 1 350px}
+  .hero__word{left:50%;font-size:21vw}
+  .orbit{display:none}
+}
+@media (max-width:680px){
+  .nav{gap:.5rem;padding:.7rem .8rem}.nav nav{display:none}.nav__tools{margin-left:auto}
+  .logo{font-size:.8rem;letter-spacing:.07em}.logo__mark{width:28px;height:28px}
+  .nav__tools button{padding:.3rem .55rem;font-size:.78rem}
+  .hero{grid-template-columns:1fr;grid-template-areas:"stage" "copy" "side";
+    padding:5.2rem 1.1rem 7.4rem;text-align:center;gap:1.8rem;--char-h:min(52svh,470px)}
+  .stage{min-height:0}
+  .stage__rings i:nth-child(1){width:330px;height:330px}
+  .stage__rings i:nth-child(2){width:410px;height:410px}
+  .stage__rings i:nth-child(3){width:260px;height:260px}
+  .hero__copy{padding:0}
+  .desc{margin-inline:auto}
+  .moves,.hero__badge{justify-content:center}
+  .hero__word{top:27%;font-size:25vw}
+  .arrow{top:330px;width:44px;height:44px}
+  .roster__item{width:47px;height:47px}
+  .stats{padding:1.3rem 1.25rem}
+  .lore{flex-direction:column;text-align:center}.lore p{margin-inline:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+
+/* =====================================================================
+   V3 — one-screen laptop fit, signature moves, premium DNA panel
+   ===================================================================== */
+
+/* ---------- Premium glass DNA-scan panel ---------- */
+.stats{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 42%,rgba(0,0,0,.28)),rgba(2,14,17,.82);
+  border:1px solid color-mix(in srgb,var(--primary) 34%,rgba(255,255,255,.14));
+  box-shadow:0 28px 56px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14),
+    0 0 34px color-mix(in srgb,var(--glow) 34%,transparent);
+  padding:1.15rem 1.3rem;transition:border-color .8s ease}
+.stats__element{margin:.55rem 0 .4rem}
+.stats__viz{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin:.1rem 0 .55rem}
+.radar{width:146px;height:142px;flex:0 0 auto;overflow:visible}
+.radar__grid{fill:none;stroke:rgba(255,255,255,.13);stroke-width:1}
+.radar__axis{stroke:rgba(255,255,255,.1);stroke-width:1}
+.radar__shape{fill:color-mix(in srgb,var(--primary) 30%,transparent);
+  stroke:var(--primary);stroke-width:2;stroke-linejoin:round;
+  filter:drop-shadow(0 0 7px var(--glow));transition:fill .8s ease,stroke .8s ease}
+.radar__dot{fill:var(--accent);stroke:rgba(0,0,0,.55);stroke-width:1}
+.radar__label{fill:var(--muted);font-size:10px;font-weight:800;letter-spacing:.08em}
+.ring{position:relative;width:96px;height:96px;flex:0 0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring__track{fill:rgba(0,0,0,.35);stroke:rgba(255,255,255,.13);stroke-width:7}
+.ring__arc{fill:none;stroke:var(--primary);stroke-width:7;stroke-linecap:round;
+  filter:drop-shadow(0 0 8px var(--glow));transition:stroke .8s ease}
+.ring__value{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem}
+.ring__value strong{font-size:1.5rem;line-height:1;color:var(--ink);text-shadow:0 0 18px var(--glow)}
+.ring__value span{font-size:.52rem;font-weight:900;letter-spacing:.2em;text-align:center;color:var(--muted);line-height:1.5}
+.stat{margin:.58rem 0}
+.stat__row{margin-bottom:.34rem;font-size:.85rem}
+.stat__row strong{font-variant-numeric:tabular-nums}
+.stat__track{position:relative;height:9px;background:rgba(255,255,255,.1);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+.stat__track::after{content:"";position:absolute;inset:0;border-radius:99px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 9.6%,rgba(1,10,13,.85) 9.6% 10%)}
+.stat__fill{position:relative;animation:none;overflow:visible}
+.stat__fill::after{content:"";position:absolute;inset:0;border-radius:99px;overflow:hidden;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+  background-size:220% 100%;animation:barShimmer 1.15s ease-out both}
+@keyframes barShimmer{from{background-position:130% 0}to{background-position:-90% 0}}
+.stat__tip{position:absolute;right:-1px;top:50%;translate:50% -50%;width:11px;height:11px;border-radius:50%;
+  background:#fff;box-shadow:0 0 12px 3px var(--glow),0 0 4px #fff}
+.stats__species{margin-top:.95rem;gap:.4rem .9rem;font-size:.84rem}
+
+/* ---------- Signature-move choreography ---------- */
+.char-move{position:relative;display:grid;place-items:center;will-change:transform,opacity,filter}
+.char-move>.char-main{grid-area:1/1;position:relative;z-index:2}
+.char-move>.char-action{z-index:3;opacity:0;pointer-events:none}
+.char-move.is-moving>.char-idle{animation:idlePoseOut 4.6s cubic-bezier(.3,.7,.3,1) both}
+.char-move.is-moving>.char-action{animation:actionPoseIn 4.6s cubic-bezier(.3,.7,.3,1) both}
+/* Idle pose: anticipation crouch + charge glow, swaps out as the strike lands,
+   returns for the settle. The ACTION pose (real fighting position) carries the fight. */
+@keyframes idlePoseOut{
+  0%{opacity:1;transform:none;filter:none}
+  14%{opacity:1;transform:translateY(8px) scale(.975);filter:brightness(1.25) drop-shadow(0 0 34px var(--glow))}
+  24%{opacity:0;transform:translateY(-6px) scale(1.05);filter:blur(7px) brightness(1.7)}
+  76%{opacity:0;transform:translateY(10px) scale(.98);filter:blur(6px)}
+  88%{opacity:1;transform:translateY(4px) scale(.992);filter:none}
+  94%{opacity:1;transform:translateY(-3px) scale(1.004)}
+  100%{opacity:1;transform:none;filter:none}}
+@keyframes actionPoseIn{
+  0%,15%{opacity:0;transform:translateY(16px) scale(.93);filter:blur(9px) brightness(1.8)}
+  27%{opacity:1;transform:translateY(-8px) scale(1.07);filter:blur(0) brightness(1.28) drop-shadow(0 0 44px var(--glow))}
+  40%{opacity:1;transform:translateY(-3px) scale(1.11);filter:brightness(1.16) drop-shadow(0 0 38px var(--glow))}
+  56%{opacity:1;transform:translateY(-6px) scale(1.08);filter:brightness(1.1)}
+  70%{opacity:1;transform:translateY(-2px) scale(1.05);filter:brightness(1.05)}
+  82%{opacity:0;transform:translateY(10px) scale(.97);filter:blur(7px) brightness(1.5)}
+  100%{opacity:0;transform:none;filter:none}}
+.char-ghost{grid-area:1/1;position:relative;z-index:1;pointer-events:none;
+  filter:blur(3px) brightness(1.5) saturate(1.7) drop-shadow(0 0 26px var(--glow))!important;
+  animation:none!important;opacity:0}
+.char-ghost--1{animation:ghostTrail 4.6s ease-out both!important}
+.char-ghost--2{animation:ghostTrail 4.6s ease-out .14s both!important}
+@keyframes ghostTrail{
+  0%,18%,100%{opacity:0;transform:translate(0,0) scale(1.02)}
+  30%{opacity:.4;transform:translate(-26px,3px) scale(1.05)}
+  46%{opacity:.3;transform:translate(20px,-3px) scale(1.07)}
+  64%{opacity:.16;transform:translate(-10px,2px) scale(1.04)}
+  80%{opacity:0;transform:translate(4px,0) scale(1.02)}}
+.char-move.is-moving{animation-duration:4.6s;animation-timing-function:cubic-bezier(.3,.7,.3,1);
+  animation-fill-mode:both}
+.move--pulse{animation-name:movePulse}
+.move--hurl{animation-name:moveHurl}
+.move--slam{animation-name:moveSlam}
+.move--dash{animation-name:moveDash}
+.move--shards{animation-name:moveShards}
+.move--hologram{animation-name:moveHologram}
+.move--techpulse{animation-name:moveTechpulse}
+.move--lunge{animation-name:moveLunge}
+.move--swoop{animation-name:moveSwoop}
+.move--pounce{animation-name:movePounce}
+.move--phase{animation-name:movePhase}
+@keyframes movePulse{0%{transform:none}16%{transform:translateY(6px) scale(.99)}
+  32%{transform:translateY(-8px) scale(1.02);filter:brightness(1.2)}
+  52%{transform:translateY(-3px) scale(1.01)}74%{transform:translateY(3px) scale(.997)}
+  88%,100%{transform:none;filter:none}}
+@keyframes moveHurl{0%{transform:none}16%{transform:translate(-12px,5px) rotate(-1.6deg)}
+  32%{transform:translate(18px,-6px) rotate(1.4deg) scale(1.015);filter:brightness(1.18)}
+  50%{transform:translate(10px,-2px) rotate(.6deg)}
+  72%{transform:translate(-4px,2px)}88%,100%{transform:none;filter:none}}
+@keyframes moveSlam{0%{transform:none}18%{transform:translateY(-30px) scale(1.015)}
+  34%{transform:translateY(9px) scale(1.012,.982);filter:brightness(1.2)}
+  46%{transform:translateY(-5px) scale(.997,1.008)}60%{transform:translateY(4px)}
+  80%,100%{transform:none;filter:none}}
+@keyframes moveDash{0%{transform:none;filter:none}
+  16%{transform:translateX(-20px);filter:blur(1px)}
+  32%{transform:translateX(52px) skewX(-3deg);filter:blur(2px) brightness(1.22)}
+  50%{transform:translateX(-34px) skewX(2.5deg);filter:blur(2px)}
+  68%{transform:translateX(12px);filter:blur(1px)}
+  84%{transform:translateX(-4px)}94%,100%{transform:none;filter:none}}
+@keyframes moveShards{0%{transform:none}16%{transform:translateY(7px) scale(.99)}
+  32%{transform:translateY(-12px) scale(1.02);filter:brightness(1.3)}
+  54%{transform:translateY(-4px) scale(1.008)}76%{transform:translateY(2px)}
+  90%,100%{transform:none;filter:none}}
+@keyframes moveHologram{0%{transform:none}20%{transform:translateY(-14px)}
+  40%{transform:translateY(-20px) rotate(-1deg);filter:brightness(1.2)}
+  62%{transform:translateY(-15px) rotate(1deg)}
+  82%{transform:translateY(-4px)}94%,100%{transform:none;filter:none}}
+@keyframes moveTechpulse{0%{transform:none}16%{transform:scale(.99);filter:brightness(.9)}
+  32%{transform:scale(1.025);filter:brightness(1.35) saturate(1.4)}
+  52%{transform:scale(1.005)}70%{transform:scale(1.014);filter:brightness(1.18)}
+  88%,100%{transform:none;filter:none}}
+@keyframes moveLunge{0%{transform:none}16%{transform:translate(-12px,4px) rotate(1deg)}
+  32%{transform:translate(20px,-5px) rotate(-1.4deg) scale(1.045);filter:brightness(1.18)}
+  46%{transform:translate(15px,-2px) scale(1.035) rotate(.7deg)}
+  60%{transform:translate(21px,-6px) scale(1.05) rotate(-1deg)}
+  80%{transform:translate(-3px,2px)}92%,100%{transform:none;filter:none}}
+@keyframes moveSwoop{0%{transform:none}
+  18%{transform:translate(-34px,-26px) rotate(-3.5deg)}
+  42%{transform:translate(38px,-36px) rotate(3deg) scale(1.015);filter:brightness(1.18)}
+  64%{transform:translate(22px,4px) rotate(1.4deg) scale(1.02)}
+  84%{transform:translate(-5px,1px)}95%,100%{transform:none;filter:none}}
+@keyframes movePounce{0%{transform:none}16%{transform:translateY(10px) scale(1.01,.965)}
+  34%{transform:translate(22px,-30px) rotate(-1.8deg) scale(1.04);filter:brightness(1.15)}
+  54%{transform:translate(13px,7px) scale(1.018,.975)}
+  72%{transform:translate(4px,-3px)}88%,100%{transform:none;filter:none}}
+@keyframes movePhase{0%{transform:none;opacity:1}
+  20%{transform:translateX(-30px);opacity:.35;filter:blur(4px)}
+  42%{transform:translateX(34px) scale(1.02);opacity:.8;filter:blur(2px) brightness(1.3)}
+  62%{transform:translateX(13px);opacity:.5;filter:blur(3px)}
+  82%{transform:translateX(-4px);opacity:.95;filter:blur(1px)}
+  95%,100%{transform:none;opacity:1;filter:none}}
+
+/* ---------- Arena mode: animated background while a fight plays ---------- */
+.arena{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.arena__darken{position:absolute;inset:0;
+  background:radial-gradient(90% 80% at 54% 44%,transparent 34%,rgba(0,2,4,.78) 100%);
+  animation:arenaFade 4.6s ease-in-out both}
+.arena__vortex{position:absolute;left:54%;top:44%;width:88vmin;height:88vmin;translate:-50% -50%;
+  border-radius:50%;opacity:0;
+  background:conic-gradient(from 0deg,transparent 0deg,color-mix(in srgb,var(--primary) 34%,transparent) 42deg,transparent 96deg,transparent 180deg,color-mix(in srgb,var(--accent) 26%,transparent) 226deg,transparent 286deg);
+  -webkit-mask-image:radial-gradient(circle,transparent 30%,#000 58%,transparent 74%);
+          mask-image:radial-gradient(circle,transparent 30%,#000 58%,transparent 74%);
+  animation:arenaVortex 4.6s ease-in-out both}
+.arena__speedlines{position:absolute;left:54%;top:44%;width:150vmax;height:150vmax;translate:-50% -50%;
+  border-radius:50%;opacity:0;
+  background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--primary) 20%,transparent) 0deg 1.1deg,transparent 1.1deg 7deg);
+  -webkit-mask-image:radial-gradient(circle,transparent 26%,#000 52%,transparent 72%);
+          mask-image:radial-gradient(circle,transparent 26%,#000 52%,transparent 72%);
+  animation:arenaLines 4.6s ease-in-out both}
+.arena__ember{position:absolute;bottom:-3%;left:var(--x);width:var(--s);height:var(--s);
+  border-radius:50%;opacity:0;background:var(--accent);
+  box-shadow:0 0 12px 3px var(--glow);
+  animation:arenaEmber 4.6s ease-out var(--delay) both}
+@keyframes arenaFade{0%{opacity:0}18%{opacity:1}78%{opacity:1}100%{opacity:0}}
+@keyframes arenaVortex{0%{opacity:0;rotate:0deg;scale:.82}22%{opacity:.95}
+  74%{opacity:.85}100%{opacity:0;rotate:190deg;scale:1.12}}
+@keyframes arenaLines{0%{opacity:0;rotate:0deg;scale:.9}26%{opacity:.8}
+  70%{opacity:.55}100%{opacity:0;rotate:-64deg;scale:1.08}}
+@keyframes arenaEmber{0%{opacity:0;transform:translate(0,0)}
+  16%{opacity:1}100%{opacity:0;transform:translate(var(--drift),-92svh)}}
+.hero--fighting .hero__word{color:rgba(255,255,255,.1);
+  -webkit-text-stroke:1.5px color-mix(in srgb,var(--primary) 42%,transparent)}
+.hero__word{transition:color .5s ease}
+.hero--fighting .stage__rings i{animation-duration:7s}
+.hero--fighting .stage__halo{filter:blur(6px) brightness(1.5)}
+.hero--fighting .stage__groundglow{filter:brightness(1.9) saturate(1.5)}
+
+/* Move effects layer */
+.move-fx{position:absolute;inset:0;z-index:3;pointer-events:none}
+.move-fx__projectile{position:absolute;left:56%;top:34%;width:34px;height:34px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#fff 0%,var(--accent) 34%,var(--primary) 62%,transparent 74%);
+  box-shadow:0 0 44px 14px var(--glow)}
+.move--hurl .move-fx__projectile,.move--swoop .move-fx__projectile{animation:projectileFly 4.6s ease-out both}
+.move--techpulse .move-fx__projectile{border-radius:99px;width:190px;height:12px;left:52%;top:40%;
+  animation:beamFire 4.6s ease-out both}
+@keyframes projectileFly{0%,26%{opacity:0;transform:translate(0,0) scale(.4)}
+  36%{opacity:1;transform:translate(60px,-26px) scale(1.15)}
+  58%{opacity:1;transform:translate(330px,-96px) scale(.9)}
+  72%,100%{opacity:0;transform:translate(440px,-128px) scale(.5)}}
+@keyframes beamFire{0%,26%{opacity:0;transform:scaleX(0);transform-origin:left}
+  38%{opacity:1;transform:scaleX(1)}58%{opacity:.9;transform:scaleX(1.25)}
+  74%,100%{opacity:0;transform:scaleX(1.35)}}
+.move-fx__slash{position:absolute;left:16%;top:16%;width:72%;height:13px;border-radius:99px;opacity:0;
+  background:linear-gradient(90deg,transparent,#fff 42%,var(--primary) 68%,transparent);
+  box-shadow:0 0 34px var(--glow);transform:rotate(-24deg)}
+.move--dash .move-fx__slash,.move--lunge .move-fx__slash,.move--pounce .move-fx__slash{
+  animation:slashSweep 4.6s ease-out both}
+@keyframes slashSweep{0%,24%{opacity:0;transform:rotate(-24deg) translateX(-46%) scaleX(.4)}
+  40%{opacity:1;transform:rotate(-24deg) translateX(8%) scaleX(1.1)}
+  58%,100%{opacity:0;transform:rotate(-24deg) translateX(52%) scaleX(.7)}}
+.move-fx__ring{position:absolute;left:50%;bottom:4%;width:150px;height:44px;border-radius:50%;opacity:0;
+  translate:-50% 0;border:3px solid var(--primary);box-shadow:0 0 30px var(--glow),inset 0 0 24px var(--glow)}
+.move--slam .move-fx__ring,.move--pulse .move-fx__ring,.move--hologram .move-fx__ring,
+.move--techpulse .move-fx__ring,.move--pounce .move-fx__ring{animation:ringExpand 4.6s ease-out both}
+.move-fx__ring--late{animation-delay:.22s!important;border-color:var(--accent)}
+@keyframes ringExpand{0%,30%{opacity:0;scale:.35}44%{opacity:.95}78%,100%{opacity:0;scale:2.7}}
+.move--hologram .move-fx__ring{bottom:auto;top:38%;width:210px;height:210px;border-style:dashed;
+  animation:holoRing 4.6s ease-out both}
+@keyframes holoRing{0%{opacity:0;scale:.5;rotate:0deg}24%{opacity:.9}
+  70%{opacity:.75;scale:1.12;rotate:150deg}100%{opacity:0;scale:1.3;rotate:220deg}}
+.move-fx__shard{position:absolute;left:50%;top:42%;width:9px;height:26px;opacity:0;
+  background:linear-gradient(180deg,#fff,var(--primary));clip-path:polygon(50% 0,100% 100%,0 100%);
+  box-shadow:0 0 16px var(--glow)}
+.move--shards .move-fx__shard,.move--hurl .move-fx__shard{animation:shardFly 4.6s ease-out both}
+@keyframes shardFly{0%,30%{opacity:0;transform:rotate(var(--a)) translateY(0) scale(.5)}
+  44%{opacity:1}
+  74%,100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(1.15)}}
+
+/* Signature-move label + replay button */
+.move-label{position:absolute;left:50%;bottom:6.9rem;translate:-50% 0;z-index:8;text-align:center;
+  pointer-events:none;animation:moveLabel 4.6s ease-out both}
+.move-label span{display:block;font-size:.6rem;font-weight:900;letter-spacing:.34em;color:var(--accent);white-space:nowrap;
+  text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.move-label strong{display:block;margin-top:.28rem;font-size:clamp(1.15rem,2.4vw,1.7rem);font-weight:900;
+  font-style:italic;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;
+  text-shadow:0 4px 24px rgba(0,0,0,.85),0 0 34px var(--glow)}
+@keyframes moveLabel{0%{opacity:0;transform:translateY(18px) scale(.92)}
+  14%{opacity:1;transform:none}78%{opacity:1}
+  100%{opacity:0;transform:translateY(-12px) scale(.98)}}
+.replay-move{margin-top:1.15rem;border:1px solid color-mix(in srgb,var(--primary) 55%,transparent);
+  border-radius:999px;padding:.52rem 1.1rem;font-size:.84rem;font-weight:800;letter-spacing:.03em;
+  background:rgba(0,0,0,.45);backdrop-filter:blur(6px);transition:.2s}
+.replay-move:hover:not(:disabled){background:var(--primary);color:#04150a;box-shadow:0 0 26px var(--glow)}
+.replay-move:disabled{opacity:.45;cursor:default}
+
+/* ---------- Short-viewport compaction (laptop screens) ---------- */
+@media (min-width:1121px) and (max-height:860px){
+  .hero{padding-top:3.9rem;padding-bottom:5.7rem;--char-h:min(70svh,calc(100svh - 168px));
+    --dial:clamp(88px,14.5svh,118px)}
+  .hero__copy h1{margin-top:.45rem}
+  .tagline{margin-top:.65rem}
+  .desc{margin-top:.8rem;line-height:1.58;font-size:.95rem}
+  .moves{margin-top:1.05rem;gap:.5rem}
+  .moves li{padding:.4rem .8rem;font-size:.8rem}
+  .hero__badge{margin-top:1.25rem;padding-top:.85rem}
+  .hero__badge strong{font-size:1.35rem}
+  .replay-move{margin-top:.85rem;padding:.44rem .95rem}
+  .stats{padding:.95rem 1.15rem}
+  .radar{width:118px;height:115px}
+  .ring{width:80px;height:80px}
+  .ring__value strong{font-size:1.25rem}
+  .stat{margin:.42rem 0}
+  .stat__track{height:8px}
+  .stats__species{margin-top:.7rem;font-size:.8rem}
+  .hero__side{gap:.8rem}
+  .move-label{bottom:5.9rem}
+}
+@media (min-width:1121px) and (max-height:700px){
+  .hero{padding-top:3.6rem;padding-bottom:5.1rem;--char-h:calc(100svh - 152px);
+    --dial:clamp(78px,13svh,96px)}
+  .eyebrow{font-size:.7rem}
+  .desc{font-size:.89rem;line-height:1.5}
+  .moves li{padding:.32rem .68rem;font-size:.76rem}
+  .hero__badge strong{font-size:1.12rem}
+  .radar{width:96px;height:93px}
+  .ring{width:66px;height:66px}
+  .ring__value strong{font-size:1.02rem}
+  .ring__value span{display:none}
+  .stat{margin:.3rem 0}
+  .stat__row{font-size:.79rem;margin-bottom:.24rem}
+  .stats__species{display:none}
+  .stats__element{font-size:.94rem}
+  .next-up{font-size:.82rem}
+  .move-label{bottom:5.2rem}
+}
+@media (max-width:680px){
+  .move-label{bottom:auto;top:52%}
+  .replay-move{margin-inline:auto;display:block}
+  .stats__viz{justify-content:center;gap:1.2rem}
+}
+
+/* =====================================================================
+   V5 — per-character AURA skills (canvas) + levitation
+   ===================================================================== */
+.aura-canvas{position:absolute;inset:-7% -20%;width:140%;height:114%;
+  pointer-events:none}
+.aura-canvas--back{z-index:2}
+.aura-canvas--front{z-index:4}
+/* Levitation while the aura burns: rises, bobs, descends to settle.
+   Uses the standalone `translate` property so mouse parallax (transform)
+   keeps working underneath. */
+.stage__char.is-levitating{animation:levitate 4.6s cubic-bezier(.3,.7,.3,1) both}
+@keyframes levitate{
+  0%{translate:0 0}
+  20%{translate:0 -20px}
+  42%{translate:0 -26px}
+  58%{translate:0 -21px}
+  74%{translate:0 -24px}
+  88%{translate:0 -7px}
+  95%{translate:0 2px}
+  100%{translate:0 0}}
+/* Contact shadow shrinks/fades as the form levitates */
+.stage__shadow{transition:scale .7s ease,opacity .7s ease}
+.hero--fighting .stage__shadow{scale:.8;opacity:.65}
+/* Rim/eye-glow intensify while fighting */
+.hero--fighting .char-main{filter:saturate(1.18) brightness(1.06)
+  drop-shadow(0 34px 44px rgba(0,0,0,.72))
+  drop-shadow(0 0 52px color-mix(in srgb,var(--glow) 90%,transparent))}
+@media (max-width:680px){
+  .aura-canvas{inset:-5% -12%;width:124%;height:110%}
+}
+
+/* =====================================================================
+   V6 — pedestals removed: free levitation, shoes fully visible,
+   smoother + more premium motion throughout
+   ===================================================================== */
+/* Wider, gentler edge feather; bottom feather ends below the shoes so
+   both legs and complete shoes/feet are never clipped by the mask. */
+.stage__char img,.stage__silhouette img{
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0,#000 5%,#000 97.6%,transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0,#000 5%,#000 97.6%,transparent 100%);
+  animation:breathe 6.8s cubic-bezier(.45,0,.55,1) infinite}
+/* Idle hover like the reference Warden: slow sine float, no jitter */
+@keyframes breathe{
+  0%,100%{transform:translateY(2px) scale(1)}
+  50%{transform:translateY(-9px) scale(1.005)}}
+/* Entrance: longer, silkier ease with a soft settle */
+.stage__char{animation:charIn 1.2s cubic-bezier(.22,1,.36,1) both;
+  transition:transform .7s cubic-bezier(.22,1,.36,1)}
+@keyframes charIn{
+  0%{opacity:0;scale:1.16;filter:blur(20px) brightness(2.4);translate:0 40px}
+  42%{opacity:1;filter:blur(3px) brightness(1.42)}
+  68%{scale:.99;translate:0 -6px}
+  86%{scale:1.003;translate:0 2px}
+  100%{opacity:1;scale:1;filter:blur(0) brightness(1);translate:0 0}}
+/* Charge vibration: smaller, smoother, premium rather than shaky */
+.hero--charging .stage__char{animation:chargeShake .16s ease-in-out infinite}
+@keyframes chargeShake{
+  0%,100%{translate:0 0}25%{translate:2.5px -1.5px}
+  50%{translate:-2px 1.5px}75%{translate:1.5px 1px}}
+/* No platform look: only a soft elliptical shadow + thin energy glow */
+.stage__ground{bottom:.4%;width:min(430px,80vw);height:84px}
+.stage__shadow{inset:auto 14% 26% 14%;height:34px;opacity:.72;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.78),rgba(0,0,0,.34) 55%,transparent 76%);
+  filter:blur(11px);animation:shadowBreath 6.8s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes shadowBreath{
+  0%,100%{scale:1;opacity:.74}
+  50%{scale:.9;opacity:.56}}
+.stage__groundglow{height:64px;opacity:.8;filter:blur(20px)}
+.stage__rings{opacity:.38}
+/* Longer, overlapping idle<->action crossfades: poses melt into each other */
+.char-move.is-moving>.char-idle{animation:idlePoseOut 4.6s cubic-bezier(.4,0,.2,1) both}
+.char-move.is-moving>.char-action{animation:actionPoseIn 4.6s cubic-bezier(.4,0,.2,1) both}
+@keyframes idlePoseOut{
+  0%{opacity:1;transform:none;filter:none}
+  15%{opacity:1;transform:translateY(7px) scale(.977);filter:brightness(1.22) drop-shadow(0 0 32px var(--glow))}
+  26%{opacity:.35;transform:translateY(-3px) scale(1.03);filter:blur(5px) brightness(1.55)}
+  36%{opacity:0;transform:translateY(-7px) scale(1.05);filter:blur(8px) brightness(1.7)}
+  74%{opacity:0;transform:translateY(10px) scale(.98);filter:blur(6px)}
+  86%{opacity:.55;transform:translateY(5px) scale(.992);filter:blur(2px)}
+  93%{opacity:1;transform:translateY(-2px) scale(1.003);filter:none}
+  100%{opacity:1;transform:none;filter:none}}
+@keyframes actionPoseIn{
+  0%,14%{opacity:0;transform:translateY(18px) scale(.925);filter:blur(10px) brightness(1.8)}
+  26%{opacity:.65;transform:translateY(-4px) scale(1.045);filter:blur(3px) brightness(1.5)}
+  36%{opacity:1;transform:translateY(-8px) scale(1.07);filter:blur(0) brightness(1.26) drop-shadow(0 0 44px var(--glow))}
+  48%{opacity:1;transform:translateY(-4px) scale(1.1);filter:brightness(1.15) drop-shadow(0 0 38px var(--glow))}
+  62%{opacity:1;transform:translateY(-7px) scale(1.08);filter:brightness(1.1)}
+  74%{opacity:1;transform:translateY(-3px) scale(1.05);filter:brightness(1.05)}
+  86%{opacity:0;transform:translateY(9px) scale(.97);filter:blur(7px) brightness(1.45)}
+  100%{opacity:0;transform:none;filter:none}}
+/* Levitation: smooth sine rise, hover, gentle descent */
+.stage__char.is-levitating{animation:levitate 4.6s cubic-bezier(.4,0,.2,1) both}
+@keyframes levitate{
+  0%{translate:0 0}
+  14%{translate:0 -13px}
+  26%{translate:0 -23px}
+  40%{translate:0 -28px}
+  54%{translate:0 -23px}
+  68%{translate:0 -27px}
+  80%{translate:0 -19px}
+  90%{translate:0 -7px}
+  96%{translate:0 1.5px}
+  100%{translate:0 0}}
+.hero--fighting .stage__shadow{scale:.72;opacity:.5;animation:none}
+/* Parallax layers glide instead of snapping to the mouse */
+.hero__word,.orbit{transition:transform .9s cubic-bezier(.22,1,.36,1)}
+/* Arena + label fades: softer in/out */
+.arena__darken{animation:arenaFade 4.6s cubic-bezier(.4,0,.2,1) both}
+.move-label{animation:moveLabel 4.6s cubic-bezier(.22,1,.36,1) both}
+
+/* =====================================================================
+   V7 — transparent character cutouts + homepage background that morphs
+   smoothly to each character's aura colour. The character images now
+   contain ONLY the character (true alpha); the homepage background is
+   the single unified scene behind everything.
+   ===================================================================== */
+/* Registered colour variables so the whole scene can cross-fade palettes */
+@property --primary{syntax:"<color>";inherits:true;initial-value:#7CFC00}
+@property --secondary{syntax:"<color>";inherits:true;initial-value:#0e7490}
+@property --accent{syntax:"<color>";inherits:true;initial-value:#facc15}
+@property --deep{syntax:"<color>";inherits:true;initial-value:#02141a}
+@property --glow{syntax:"<color>";inherits:true;initial-value:rgba(124,252,0,.55)}
+.app{
+  transition:--primary 1.5s ease,--secondary 1.5s ease,--accent 1.5s ease,
+    --deep 1.5s ease,--glow 1.5s ease;
+  background:var(--deep);
+}
+/* One unified homepage background, tinted by the active aura palette */
+.hero{
+  background:
+    radial-gradient(980px 660px at 54% 40%,color-mix(in srgb,var(--primary) 30%,transparent),transparent 64%),
+    radial-gradient(760px 520px at 82% 8%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 66%),
+    radial-gradient(1350px 880px at 50% 118%,color-mix(in srgb,var(--secondary) 62%,#000),transparent 68%),
+    linear-gradient(165deg,color-mix(in srgb,var(--deep) 72%,var(--secondary)) 0%,var(--deep) 52%,#010608 100%);
+}
+/* Aura ignition: the whole homepage background intensifies in aura colour */
+.atmosphere__glow{transition:opacity 1.1s ease,scale 1.4s cubic-bezier(.22,1,.36,1)}
+.hero--fighting .atmosphere__glow{opacity:1;scale:1.22}
+.hero--charging .atmosphere__glow{opacity:1;scale:1.1}
+.mist{background:radial-gradient(ellipse at center,
+  color-mix(in srgb,var(--primary) 17%,rgba(180,220,225,.1)),
+  color-mix(in srgb,var(--secondary) 8%,transparent) 55%,transparent 72%)}
+.stage__halo{transition:filter 1s ease,opacity 1s ease}
+.hero--fighting .stage__halo{opacity:1}
+/* Cutouts: no rectangle mask any more — drop-shadow hugs the true silhouette */
+.stage__char img,.stage__silhouette img{
+  -webkit-mask-image:none;mask-image:none;
+  filter:drop-shadow(0 30px 34px rgba(0,0,0,.62))
+    drop-shadow(0 0 30px color-mix(in srgb,var(--glow) 55%,transparent));
+}
+.hero--charging .stage__char img{
+  filter:brightness(1.7) saturate(.4) drop-shadow(0 0 44px rgba(124,252,0,.95))}
+.stage__silhouette img{
+  filter:brightness(2.1) saturate(.25) hue-rotate(52deg) drop-shadow(0 0 52px rgba(124,252,0,1))}
+/* Roster + index cards: transparent character over a themed gradient */
+.roster__item{background:radial-gradient(circle at 50% 32%,
+  color-mix(in srgb,var(--c) 42%,#04141a),#020b0f 78%)}
+.roster__item img{object-fit:contain;object-position:50% 100%;padding:9% 9% 0;
+  filter:saturate(.9) brightness(.95) drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+.card__art{background:radial-gradient(300px 230px at 50% 88%,
+    color-mix(in srgb,var(--g) 70%,transparent),transparent 72%),
+  linear-gradient(180deg,rgba(255,255,255,.045),rgba(0,0,0,.32))}
+.card__art img{object-fit:contain;object-position:50% 100%;padding:12px 12px 0;
+  filter:drop-shadow(0 16px 20px rgba(0,0,0,.6))}
+.card:hover .card__art img{transform:scale(1.05) translateY(-4px)}
+/* Sections below keep breathing with the same palette, smoothly */
+.index-section{background:linear-gradient(180deg,
+  color-mix(in srgb,var(--deep) 82%,var(--secondary)),#010608)}
+.lore{background:radial-gradient(760px 460px at 16% 50%,
+    color-mix(in srgb,var(--glow) 42%,transparent),transparent 65%),
+  linear-gradient(180deg,#010608,color-mix(in srgb,var(--deep) 70%,#000))}
+/* Transform flash must never show a rectangle edge */
+.flash{inset:-55%;
+  -webkit-mask-image:radial-gradient(circle at 50% 48%,#000 0%,#000 34%,transparent 68%);
+          mask-image:radial-gradient(circle at 50% 48%,#000 0%,#000 34%,transparent 68%)}
+
+/* =====================================================================
+   V8 — Omnitrix watch + hologram selector flow, haunted background,
+   particle materialization, victory celebration. NO shake, NO flip,
+   NO giant background name, NO giant ghost image.
+   ===================================================================== */
+/* Haunted mysterious background plate + aura-colour tint overlay */
+.haunted{position:absolute;inset:-3%;z-index:0;background-size:cover;background-position:center 38%;
+  filter:brightness(.72) saturate(.82) contrast(1.06);transition:transform 1.1s cubic-bezier(.22,1,.36,1);
+  pointer-events:none}
+.haunted__tint{position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;
+  background:
+    radial-gradient(980px 660px at 54% 40%,color-mix(in srgb,var(--primary) 26%,transparent),transparent 64%),
+    radial-gradient(760px 520px at 82% 8%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 66%),
+    linear-gradient(180deg,rgba(0,4,6,.42),transparent 26%,transparent 66%,rgba(0,3,5,.78));
+  transition:opacity 1.2s ease}
+.hero--power .haunted__tint,.hero--celebration .haunted__tint{opacity:1.25}
+.hero{background:#02090c}
+.hero__grid{display:none}
+.hero__word{display:none!important}
+.atmosphere{z-index:1}
+.stage{z-index:3}
+
+/* Kill every shake/flip/giant-ghost behaviour from earlier versions */
+.stage__char{animation:none}
+.hero--charging .stage__char,.hero--burst .stage{animation:none}
+.char-ghost{display:none!important}
+.stage__silhouette{display:none!important}
+.orbit{display:none}
+
+/* ---------- Selector: big watch centre + holograms above ---------- */
+.selector{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-end;height:100%;width:100%;padding-bottom:2.2rem}
+.ben-holo{position:relative;height:min(38svh,330px);display:grid;place-items:end center;
+  animation:holoFloat 4.6s cubic-bezier(.45,0,.55,1) infinite}
+.ben-holo img{height:100%;width:auto;object-fit:contain;opacity:.92;
+  filter:grayscale(.25) sepia(1) hue-rotate(62deg) saturate(3.2) brightness(1.12)
+    drop-shadow(0 0 26px rgba(124,252,0,.75))}
+.ben-holo__beam{position:absolute;left:50%;bottom:-58px;width:150px;height:120px;translate:-50% 0;
+  background:linear-gradient(180deg,rgba(124,252,0,.34),rgba(124,252,0,.02));
+  clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);filter:blur(3px);pointer-events:none}
+.ben-holo__ring{position:absolute;left:50%;bottom:-14px;width:190px;height:44px;translate:-50% 0;
+  border-radius:50%;border:2px solid rgba(124,252,0,.75);
+  box-shadow:0 0 26px rgba(124,252,0,.65),inset 0 0 18px rgba(124,252,0,.45);
+  animation:holoRingPulse 2.6s ease-in-out infinite}
+@keyframes holoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@keyframes holoRingPulse{0%,100%{scale:1;opacity:.85}50%{scale:1.09;opacity:1}}
+
+.holo-carousel{position:relative;width:100%;height:min(42svh,360px);display:grid;place-items:end center}
+.holo-item{position:absolute;bottom:26px;left:50%;margin-left:-95px;width:190px;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .6s ease;will-change:transform,opacity}
+.holo-item img{height:calc(100% - 34px);width:auto;max-width:100%;object-fit:contain;
+  filter:grayscale(.3) sepia(1) hue-rotate(62deg) saturate(3) brightness(1.08)
+    drop-shadow(0 0 20px rgba(124,252,0,.65));
+  animation:holoFlicker 3.4s steps(1) infinite}
+.holo-item.is-highlighted img{
+  filter:grayscale(.08) sepia(.55) hue-rotate(52deg) saturate(2.4) brightness(1.22)
+    drop-shadow(0 0 34px var(--c,rgba(124,252,0,.9)))}
+.holo-item__scan{position:absolute;inset:0 12% 30px;pointer-events:none;border-radius:12px;
+  background:repeating-linear-gradient(180deg,rgba(124,252,0,.14) 0 2px,transparent 2px 6px);
+  mix-blend-mode:screen;animation:scanDrift 1.5s linear infinite}
+@keyframes scanDrift{from{background-position:0 0}to{background-position:0 24px}}
+@keyframes holoFlicker{0%,93%,100%{opacity:1}94%{opacity:.72}96%{opacity:.95}98%{opacity:.8}}
+.holo-item em{margin-top:.35rem;font-style:normal;font-weight:900;letter-spacing:.14em;
+  font-size:.86rem;color:#b6ff7a;text-transform:uppercase;white-space:nowrap;
+  text-shadow:0 0 16px rgba(124,252,0,.8);animation:riseIn .5s ease both}
+.holo-beam{position:absolute;left:50%;bottom:-34px;width:230px;height:150px;translate:-50% 0;
+  background:linear-gradient(180deg,rgba(124,252,0,.3),rgba(124,252,0,.015));
+  clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);filter:blur(4px);pointer-events:none}
+
+.big-watch{position:relative;flex:0 0 auto;width:clamp(150px,24svh,205px);height:clamp(150px,24svh,205px);
+  border-radius:50%;display:grid;place-items:center;margin-top:.4rem;
+  background:radial-gradient(circle at 35% 28%,#39434e,#05080a 72%);
+  border:6px solid #1c242c;
+  box-shadow:0 30px 60px rgba(0,0,0,.72),0 0 54px rgba(124,252,0,.5),inset 0 0 34px #000;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
+.big-watch:hover{transform:scale(1.045);box-shadow:0 30px 60px rgba(0,0,0,.72),0 0 78px rgba(124,252,0,.78),inset 0 0 34px #000}
+.big-watch:active{transform:scale(.96)}
+.big-watch__ring{position:absolute;inset:0;animation:spin 26s linear infinite}
+.hero--hologram .big-watch__ring{animation-duration:5s}
+.big-watch__ring i{position:absolute;left:calc(50% - 4px);top:calc(50% - 9px);width:8px;height:18px;
+  border-radius:4px;background:#55636f;
+  transform:rotate(var(--r)) translateY(calc(clamp(150px,24svh,205px) / -2 + 17px))}
+.big-watch__face{width:60%;height:60%;border-radius:50%;background:#04150a;border:4px solid #7CFC00;
+  display:grid;place-items:center;box-shadow:0 0 38px rgba(124,252,0,.9),inset 0 0 26px rgba(124,252,0,.65);
+  animation:watchPulse 2.8s ease-in-out infinite}
+.big-watch__face svg{width:68%;height:68%}
+@keyframes watchPulse{0%,100%{box-shadow:0 0 30px rgba(124,252,0,.7),inset 0 0 22px rgba(124,252,0,.55)}
+  50%{box-shadow:0 0 52px rgba(124,252,0,1),inset 0 0 32px rgba(124,252,0,.85)}}
+.big-watch__glow{position:absolute;inset:-26%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(124,252,0,.34),transparent 66%);filter:blur(10px);
+  animation:glowPulse 3.4s ease-in-out infinite}
+.selector__hint{margin-top:1rem;color:#d9f99d;font-weight:800;letter-spacing:.06em;font-size:.95rem;
+  text-shadow:0 2px 14px rgba(0,0,0,.9);text-align:center;animation:hintPulse 2.4s ease-in-out infinite}
+@keyframes hintPulse{0%,100%{opacity:.75}50%{opacity:1}}
+
+/* ---------- Character sequence phases ---------- */
+.particle-canvas{position:absolute;inset:-8% -22%;width:144%;height:116%;z-index:5;pointer-events:none}
+.char-seq{position:relative;display:grid;place-items:center;will-change:transform,opacity,filter}
+.char-seq>.char-main{grid-area:1/1;position:relative;z-index:2}
+.char-seq>.char-action{z-index:3;opacity:0;pointer-events:none}
+/* Materialize: form assembles from converging particles, standing straight */
+.seq--materialize>.char-idle{animation:materializeIn 1.5s cubic-bezier(.22,1,.36,1) both}
+@keyframes materializeIn{
+  0%{opacity:0;transform:translateY(14px) scale(.965);filter:blur(14px) brightness(2.1)}
+  55%{opacity:.75;filter:blur(5px) brightness(1.55)}
+  82%{opacity:1;transform:translateY(-3px) scale(1.006);filter:blur(1px) brightness(1.18)}
+  100%{opacity:1;transform:none;filter:none}}
+/* Particle move: dissolves, streams in an arc, reforms — no giant image */
+.seq--move{animation:particleMove 1.7s cubic-bezier(.4,0,.2,1) both}
+@keyframes particleMove{
+  0%{transform:none;opacity:1;filter:none}
+  26%{transform:translate(34px,-16px) scale(.985);opacity:.32;filter:blur(5px) brightness(1.5)}
+  52%{transform:translate(86px,-30px) scale(.975);opacity:.16;filter:blur(8px) brightness(1.8)}
+  78%{transform:translate(30px,-10px) scale(.99);opacity:.55;filter:blur(3px) brightness(1.35)}
+  100%{transform:none;opacity:1;filter:none}}
+/* Power: action pose carries the skill (aura canvas + move FX) */
+.seq--power.is-moving>.char-idle{animation:idlePoseOut 2.8s cubic-bezier(.4,0,.2,1) both}
+.seq--power.is-moving>.char-action{animation:actionPoseIn 2.8s cubic-bezier(.4,0,.2,1) both}
+.seq--power.is-moving{animation-duration:2.8s}
+.seq--power .move-fx__projectile,.seq--power .move-fx__slash,
+.seq--power .move-fx__ring,.seq--power .move-fx__shard{animation-duration:2.8s!important}
+.hero--power .move-label{animation-duration:2.8s}
+.stage__char.is-levitating{animation:levitate 2.8s cubic-bezier(.4,0,.2,1) both}
+@keyframes levitate{
+  0%{translate:0 0}22%{translate:0 -24px}48%{translate:0 -30px}
+  72%{translate:0 -24px}100%{translate:0 -12px}}
+/* Celebration: back to standing straight, victory over destruction */
+.seq--celebration>.char-idle{animation:celebrateStand 2.3s cubic-bezier(.22,1,.36,1) both}
+.seq--celebration>.char-action{opacity:0}
+@keyframes celebrateStand{
+  0%{opacity:.4;transform:translateY(-12px) scale(1.03);filter:blur(4px) brightness(1.5)}
+  30%{opacity:1;transform:translateY(-16px) scale(1.015);filter:brightness(1.22) drop-shadow(0 0 40px var(--glow))}
+  58%{transform:translateY(-8px) scale(1.005)}
+  100%{opacity:1;transform:none;filter:none}}
+.seq--idle>.char-idle{opacity:1}
+.ground-cracks{position:absolute;left:50%;bottom:3.5%;width:min(560px,92%);translate:-50% 0;z-index:4;
+  pointer-events:none;overflow:visible}
+.ground-cracks polyline{fill:none;stroke:var(--primary);stroke-width:3;stroke-linejoin:round;
+  stroke-linecap:round;filter:drop-shadow(0 0 9px var(--glow));
+  stroke-dasharray:340;stroke-dashoffset:340;animation:crackDraw 2.3s ease-out both}
+@keyframes crackDraw{0%{stroke-dashoffset:340;opacity:0}18%{opacity:1}
+  55%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:.25}}
+.victory-label{position:absolute;left:50%;bottom:6.9rem;translate:-50% 0;z-index:8;text-align:center;
+  pointer-events:none;animation:victoryIn 2.3s cubic-bezier(.22,1,.36,1) both}
+.victory-label span{display:block;font-size:.62rem;font-weight:900;letter-spacing:.36em;color:var(--accent);
+  white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.victory-label strong{display:block;margin-top:.2rem;font-size:clamp(2rem,4.4vw,3.2rem);font-weight:900;
+  font-style:italic;letter-spacing:.1em;color:#fff;
+  text-shadow:0 4px 26px rgba(0,0,0,.85),0 0 44px var(--glow)}
+@keyframes victoryIn{0%{opacity:0;transform:translateY(22px) scale(.9)}
+  20%{opacity:1;transform:none}80%{opacity:1}
+  100%{opacity:0;transform:translateY(-10px) scale(.985)}}
+.hero--celebration .stage__shadow{scale:.8;opacity:.55;animation:none}
+.hero--power .stage__shadow{scale:.72;opacity:.5;animation:none}
+
+/* Selector phases: panels support the watch, not compete with it */
+.hero--intro .hero__side,.hero--hologram .hero__side{opacity:.92}
+@media (max-width:1120px){
+  .selector{padding-bottom:1rem}
+  .holo-item{margin-left:-80px;width:160px}
+  .holo-item{transform-origin:bottom center}
+}
+@media (max-width:680px){
+  .ben-holo{height:min(30svh,250px)}
+  .holo-carousel{height:min(34svh,280px)}
+  .holo-item{margin-left:-68px;width:136px}
+  .big-watch{width:clamp(128px,20svh,168px);height:clamp(128px,20svh,168px)}
+  .victory-label{bottom:auto;top:50%}
+}
+@media (min-width:1121px) and (max-height:860px){
+  .selector{padding-bottom:1.2rem}
+  .ben-holo{height:min(34svh,280px)}
+  .holo-carousel{height:min(38svh,300px)}
+  .victory-label{bottom:5.9rem}
+}
+
+/* V8 polish: selector sizing, no scan rectangles, readable status line */
+.selector{justify-content:center;padding-bottom:3.4rem;gap:.2rem}
+.ben-holo{flex:0 0 auto;height:min(31svh,255px)}
+.ben-holo img{max-height:100%}
+.holo-carousel{flex:0 0 auto;height:min(36svh,300px)}
+.holo-item{width:168px;margin-left:-84px}
+.holo-item__scan{display:none}
+.big-watch{width:clamp(138px,21svh,182px);height:clamp(138px,21svh,182px)}
+.big-watch__ring i{transform:rotate(var(--r)) translateY(calc(clamp(138px,21svh,182px) / -2 + 15px))}
+.selector__hint{margin-top:.85rem}
+.next-up{max-width:300px;text-align:center;line-height:1.45}
+@media (max-width:680px){
+  .selector{padding-bottom:1rem}
+  .ben-holo{height:min(27svh,220px)}
+  .holo-carousel{height:min(31svh,255px)}
+  .holo-item{width:128px;margin-left:-64px}
+}
+.ben-holo{grid-template-rows:100%}
+.ben-holo img{height:min(31svh,255px);max-height:min(31svh,255px)}
+@media (max-width:680px){.ben-holo img{height:min(27svh,220px);max-height:min(27svh,220px)}}
+
+/* =====================================================================
+   V9 — HORIZONTAL watch (flat disc, face-up) + ROUND hologram orbit.
+   Small holograms circle above the disc; clicking one grows it BIG.
+   Only ONE watch on stage during intro/hologram phases.
+   ===================================================================== */
+.selector{justify-content:center;padding-bottom:4.6rem;gap:0}
+.orbit-stage{position:relative;z-index:5;width:min(540px,96%);height:min(37svh,292px);
+  flex:0 0 auto;margin-bottom:-6px}
+.orbit-ring{position:absolute;left:50%;top:56%;width:min(452px,92%);height:158px;
+  translate:-50% -50%;border-radius:50%;pointer-events:none;
+  border:2px dashed rgba(124,252,0,.5);
+  box-shadow:0 0 34px rgba(124,252,0,.28),inset 0 0 34px rgba(124,252,0,.16)}
+.orbit-ring::after{content:"";position:absolute;inset:-7px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 78%,rgba(124,252,0,.85) 88%,transparent 100%);
+  -webkit-mask:radial-gradient(closest-side,transparent 94%,#000 95%,#000 99%,transparent 100%);
+          mask:radial-gradient(closest-side,transparent 94%,#000 95%,#000 99%,transparent 100%);
+  animation:orbitRingSpin 7s linear infinite}
+@keyframes orbitRingSpin{to{rotate:360deg}}
+.orbit-ring--inner{width:min(330px,70%);height:112px;border-style:solid;
+  border-color:rgba(124,252,0,.28);box-shadow:none}
+.orbit-ring--inner::after{display:none}
+.orbit-item{position:absolute;left:50%;top:47%;width:88px;height:130px;margin:0;
+  display:grid;place-items:end center;will-change:transform,opacity;background:none}
+.orbit-stage.is-paused .orbit-item{transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .5s ease}
+.orbit-item img{height:100%;width:auto;max-width:100%;object-fit:contain;pointer-events:none;
+  filter:grayscale(.3) sepia(1) hue-rotate(62deg) saturate(3) brightness(1.1)
+    drop-shadow(0 0 16px rgba(124,252,0,.65));
+  animation:holoFlicker 3.4s steps(1) infinite}
+.orbit-item.is-highlighted img{
+  filter:grayscale(.05) sepia(.5) hue-rotate(50deg) saturate(2.6) brightness(1.28)
+    drop-shadow(0 0 28px var(--c,rgba(124,252,0,.95)))}
+.orbit-item:hover img{brightness:1.35}
+.orbit-name{position:absolute;left:50%;bottom:-8px;translate:-50% 0;z-index:40;
+  font-weight:900;letter-spacing:.22em;font-size:.92rem;color:#b6ff7a;text-transform:uppercase;
+  white-space:nowrap;text-shadow:0 0 18px rgba(124,252,0,.85),0 2px 12px rgba(0,0,0,.9);
+  pointer-events:none}
+/* Intro: small Ben hologram hovering over the horizontal disc */
+.orbit-stage--intro{display:grid;place-items:center}
+.ben-holo{height:172px;z-index:6}
+.ben-holo img{height:172px;max-height:172px}
+.ben-holo__beam,.ben-holo__ring{display:none}
+
+/* ---------- The horizontal Omnitrix disc ---------- */
+.hwatch{position:relative;z-index:6;flex:0 0 auto;width:min(380px,88vw);height:158px;
+  margin-top:-16px;perspective:720px;background:none}
+.hwatch__beam{position:absolute;left:50%;bottom:52%;width:210px;height:210px;translate:-50% 0;
+  background:linear-gradient(180deg,rgba(124,252,0,.30),rgba(124,252,0,.02));
+  clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);filter:blur(5px);
+  pointer-events:none;animation:beamPulse 3s ease-in-out infinite;z-index:0}
+@keyframes beamPulse{0%,100%{opacity:.65}50%{opacity:1}}
+.hwatch__glow{position:absolute;left:50%;bottom:2px;width:370px;height:96px;translate:-50% 0;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(124,252,0,.42),transparent 68%);
+  filter:blur(12px);animation:glowPulse 3.4s ease-in-out infinite}
+.hwatch__disc{position:absolute;left:50%;bottom:16px;width:348px;height:348px;
+  transform:translateX(-50%) rotateX(67deg);transform-style:preserve-3d;
+  transition:filter .35s ease;z-index:2}
+.hwatch:hover .hwatch__disc{filter:brightness(1.14)}
+.hwatch:active .hwatch__disc{filter:brightness(1.3)}
+.hwatch__rim{position:absolute;inset:0;border-radius:50%;
+  transform:translateZ(-20px) scale(1.012);
+  background:radial-gradient(circle at 50% 42%,#232d36,#070b0e 74%);
+  box-shadow:0 0 0 3px #10161c}
+.hwatch__top{position:absolute;inset:0;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 38% 30%,#46525e,#141b21 58%,#05080a 88%);
+  border:12px solid #1c242c;
+  box-shadow:inset 0 0 46px rgba(0,0,0,.85),inset 0 0 90px rgba(124,252,0,.22)}
+.hwatch__ticks{position:absolute;inset:0;animation:spin 30s linear infinite}
+.hero--hologram .hwatch__ticks{animation-duration:6s}
+.hwatch__ticks i{position:absolute;left:calc(50% - 3px);top:calc(50% - 10px);
+  width:6px;height:20px;border-radius:3px;background:#6b7a87;
+  transform:rotate(var(--r)) translateY(-146px)}
+.hwatch__ringseg{position:absolute;inset:44px;border-radius:50%;
+  border:4px dashed rgba(124,252,0,.55);animation:spin 16s linear infinite reverse}
+.hwatch__face{position:absolute;left:50%;top:50%;width:47%;height:47%;translate:-50% -50%;
+  border-radius:50%;background:#04150a;border:5px solid #7CFC00;display:grid;place-items:center;
+  box-shadow:0 0 44px rgba(124,252,0,.95),inset 0 0 30px rgba(124,252,0,.7);
+  animation:watchPulse 2.8s ease-in-out infinite}
+.hwatch__face svg{width:68%;height:68%}
+.selector__hint{margin-top:.55rem}
+
+/* Clicked hologram grows BIG from its orbit spot to centre stage */
+.grow-char{position:absolute;left:50%;top:46%;height:var(--char-h);width:auto;z-index:30;
+  pointer-events:none;will-change:transform,opacity,filter;
+  animation:growBig .95s cubic-bezier(.22,1,.36,1) both}
+@keyframes growBig{
+  0%{opacity:.95;transform:translate(calc(-50% + var(--gx)),calc(-50% + var(--gy))) scale(var(--gs));
+     filter:grayscale(.3) sepia(1) hue-rotate(62deg) saturate(3) brightness(1.25) blur(1px)
+       drop-shadow(0 0 22px rgba(124,252,0,.8))}
+  55%{opacity:1;filter:brightness(1.35) blur(0) drop-shadow(0 0 44px var(--glow))}
+  100%{opacity:1;transform:translate(-50%,-50%) scale(1);
+     filter:drop-shadow(0 30px 34px rgba(0,0,0,.62)) drop-shadow(0 0 30px var(--glow))}}
+.selector.is-growing .orbit-stage,.selector.is-growing .hwatch{opacity:.25;transition:opacity .5s ease}
+
+@media (min-width:1121px) and (max-height:860px){
+  .orbit-stage{height:min(35svh,262px)}
+  .orbit-item{width:80px;height:118px}
+  .ben-holo,.ben-holo img{height:150px;max-height:150px}
+  .hwatch{height:142px}
+  .hwatch__disc{width:316px;height:316px}
+  .hwatch__ticks i{transform:rotate(var(--r)) translateY(-132px)}
+  .selector{padding-bottom:4.1rem}
+}
+@media (max-width:680px){
+  .orbit-stage{height:min(33svh,248px)}
+  .orbit-item{width:70px;height:104px}
+  .orbit-ring{height:124px}
+  .ben-holo,.ben-holo img{height:138px;max-height:138px}
+  .hwatch{height:132px}
+  .hwatch__disc{width:288px;height:288px}
+  .hwatch__ticks i{transform:rotate(var(--r)) translateY(-120px)}
+  .selector{padding-bottom:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .orbit-ring::after,.hwatch__ticks,.hwatch__ringseg,.hwatch__beam{animation:none}
+}
+
+/* V9 fixes: orbit in front of disc front edge, name readable, softer ring arc */
+.orbit-stage{z-index:7}
+.orbit-name{bottom:-14px}
+.orbit-ring::after{opacity:.4}
+
+/* =====================================================================
+   V10 — REAL limb-movement frame animation + themed projectile disaster
+   + arms-up victory (NO victory text) + proper watch width.
+   Frames: idle → windup (arm back) → throw ghosts → action (release)
+   → projectile flight → disaster impact → victory (both arms up) → idle.
+   ===================================================================== */
+.char-seq>.char-windup,.char-seq>.char-victory,.char-seq>.char-ghost{
+  z-index:3;opacity:0;pointer-events:none}
+.char-seq>.char-ghost{z-index:2}
+.char-seq>.char-main{transition:opacity .3s ease}
+.seq--windup>.char-idle,.seq--throw>.char-idle,.seq--flight>.char-idle,
+.seq--impact>.char-idle,.seq--victory>.char-idle{opacity:0}
+.seq--windup>.char-windup{opacity:1}
+.seq--windup{animation:windupCoil .85s cubic-bezier(.34,1.3,.5,1) both}
+@keyframes windupCoil{
+  0%{transform:translateX(0) translateY(0) scale(1)}
+  35%{transform:translateX(-16px) translateY(9px) scale(.982) rotate(-1.1deg)}
+  72%{transform:translateX(-20px) translateY(6px) scale(.988) rotate(-1.4deg)}
+  100%{transform:translateX(-18px) translateY(4px) scale(.992) rotate(-1.2deg)}}
+/* Throw: windup frame swings out, action frame lunges in, ghosts between */
+.seq--throw{animation:throwLunge .42s cubic-bezier(.2,.9,.3,1) both}
+@keyframes throwLunge{
+  0%{transform:translateX(-18px) translateY(4px) rotate(-1.2deg)}
+  55%{transform:translateX(20px) translateY(-5px) rotate(1.3deg)}
+  100%{transform:translateX(14px) translateY(-2px) rotate(.6deg)}}
+.seq--throw>.char-windup{animation:frameSwingOut .42s ease-in both;transition:none}
+@keyframes frameSwingOut{
+  0%{opacity:1;transform:rotate(0) translateX(0);filter:none}
+  100%{opacity:0;transform:rotate(2.6deg) translateX(34px);filter:blur(5px) brightness(1.5)}}
+.seq--throw>.char-action{animation:frameSwingIn .42s cubic-bezier(.2,.9,.3,1) both;transition:none}
+@keyframes frameSwingIn{
+  0%{opacity:0;transform:rotate(-2.8deg) translateX(-38px);filter:blur(6px) brightness(1.6)}
+  45%{opacity:.85;filter:blur(2px) brightness(1.3)}
+  100%{opacity:1;transform:none;filter:none}}
+.seq--throw>.char-ghost--a{animation:ghostTrail .42s ease-out both}
+.seq--throw>.char-ghost--b{animation:ghostTrail .42s ease-out .09s both}
+@keyframes ghostTrail{
+  0%{opacity:.5;transform:translateX(-12px) rotate(-1.6deg);filter:blur(4px) brightness(1.7) saturate(1.4)}
+  100%{opacity:0;transform:translateX(26px) rotate(1.8deg);filter:blur(8px) brightness(1.9)}}
+/* Follow-through hold while projectile flies and disaster lands */
+.seq--flight,.seq--impact{transform:translateX(14px) translateY(-2px) rotate(.6deg)}
+.seq--flight>.char-action,.seq--impact>.char-action{opacity:1}
+.seq--impact{animation:impactRecoil 1.15s cubic-bezier(.22,1,.36,1) both}
+@keyframes impactRecoil{
+  0%{transform:translateX(14px) translateY(-2px) rotate(.6deg)}
+  16%{transform:translateX(6px) translateY(2px) rotate(-.4deg)}
+  100%{transform:translateX(8px) translateY(0) rotate(0)}}
+/* Background-only camera shake on impact — character stays steady */
+.hero--impact .haunted{animation:bgImpactShake .6s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes bgImpactShake{
+  0%{translate:0 0}18%{translate:-9px 5px}36%{translate:8px -4px}
+  54%{translate:-5px -2px}72%{translate:4px 2px}100%{translate:0 0}}
+.hero--impact .haunted__tint{opacity:1.35}
+.hero--windup .haunted__tint,.hero--throw .haunted__tint,.hero--flight .haunted__tint{opacity:1.2}
+/* Victory: BOTH ARMS UP frame, bounce + levitation, NO text label */
+.victory-label{display:none!important}
+.seq--victory>.char-action{opacity:0}
+.seq--victory>.char-victory{opacity:1}
+.seq--victory{animation:victoryBounce 2.1s cubic-bezier(.22,1.2,.36,1) both}
+@keyframes victoryBounce{
+  0%{transform:translateX(8px) translateY(10px) scale(.975)}
+  22%{transform:translateX(0) translateY(-30px) scale(1.02) rotate(-.7deg)}
+  42%{transform:translateY(-14px) scale(1.008) rotate(.5deg)}
+  62%{transform:translateY(-24px) scale(1.014)}
+  82%{transform:translateY(-10px) scale(1.004)}
+  100%{transform:translateY(-6px) scale(1)}}
+.seq--idle>.char-main{transition:opacity .55s ease}
+.seq--idle>.char-idle{opacity:1}
+.hero--victory .stage__shadow{scale:.78;opacity:.55;animation:none}
+.hero--windup .stage__shadow,.hero--throw .stage__shadow,
+.hero--flight .stage__shadow,.hero--impact .stage__shadow{scale:.8;opacity:.6;animation:none}
+/* Projectile + disaster canvas spans beyond the stage to the target */
+.projectile-canvas{position:absolute;inset:-6% -55%;width:210%;height:112%;
+  z-index:6;pointer-events:none}
+.move-label{animation-duration:2.2s}
+.hero--windup .move-label,.hero--throw .move-label,.hero--flight .move-label{animation-duration:2.2s}
+
+/* ---------- Watch width fix: disc span = orbit ring span ---------- */
+.selector{padding-bottom:4.2rem}
+.orbit-stage{width:min(500px,100%);height:min(36svh,278px);margin-bottom:0}
+.orbit-ring{width:min(430px,94%);height:132px;top:57%}
+.orbit-ring--inner{width:min(316px,72%);height:96px}
+.orbit-name{bottom:-4px;padding:.18rem .8rem;border-radius:999px;
+  background:rgba(2,18,6,.72);border:1px solid rgba(124,252,0,.45)}
+.hwatch{--disc:min(404px,88vw);width:min(470px,94vw);height:186px;margin-top:-8px}
+.hwatch__disc{width:var(--disc);height:var(--disc);bottom:14px}
+.hwatch__ticks i{transform:rotate(var(--r)) translateY(calc(var(--disc) / -2 + 30px))}
+.hwatch__ringseg{inset:11%}
+.hwatch__glow{width:min(446px,92vw);height:104px}
+.hwatch__beam{width:238px;height:224px;bottom:54%}
+.selector__hint{margin-top:.45rem}
+@media (min-width:1121px) and (max-height:860px){
+  .orbit-stage{height:min(34svh,252px)}
+  .hwatch{--disc:min(404px,88vw);height:176px}
+  .selector{padding-bottom:3.9rem}
+}
+@media (max-width:680px){
+  .orbit-stage{height:min(32svh,238px)}
+  .orbit-ring{height:104px}
+  .orbit-ring--inner{height:76px}
+  .orbit-item{width:66px;height:98px}
+  .hwatch{--disc:min(292px,75vw);height:150px}
+  .projectile-canvas{inset:-6% -30%;width:160%}
+  .selector{padding-bottom:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .seq--windup,.seq--throw,.seq--victory,.hero--impact .haunted{animation:none}
+}
+
+/* =====================================================================
+   V11 — PRECISE animated-series animation + watch CENTRE stage always.
+   5 frames: idle → windup (anticipation) → swing (mid-throw) →
+   release (follow-through + flash move) → victory (both arms up).
+   The horizontal disc never leaves the centre: holograms rise above
+   it, the hero stands on it, click it in idle to reopen the orbit.
+   No bottom-right dial under the stats card any more.
+   ===================================================================== */
+.hero{--char-h:min(63svh,680px,calc(100svh - 248px))}
+@media (min-width:1121px) and (max-height:860px){
+  .hero{--char-h:min(63svh,calc(100svh - 248px))}
+}
+/* Character levitates/stands above the centred disc */
+.stage__char{z-index:3}
+.stage__ground{bottom:9%;z-index:1;opacity:.55}
+.grow-char{top:42%}
+
+/* ---------- The centred watch (every phase, always visible) ---------- */
+.center-watch{position:absolute;left:50%;bottom:-14px;translate:-50% 0;z-index:2;
+  --disc:min(404px,88vw);width:min(470px,94vw);height:186px;margin:0;
+  transition:filter .4s ease}
+.center-watch .hwatch__disc{width:var(--disc);height:var(--disc);bottom:14px}
+.center-watch .hwatch__ticks i{transform:rotate(var(--r)) translateY(calc(var(--disc) / -2 + 30px))}
+.center-watch .hwatch__ringseg{inset:11%}
+.center-watch .hwatch__glow{width:min(446px,92vw);height:104px}
+.center-watch .hwatch__beam{width:238px;height:250px;bottom:54%}
+.center-watch.is-active .hwatch__disc{filter:brightness(1.28) saturate(1.15)
+  drop-shadow(0 0 34px color-mix(in srgb,var(--glow) 80%,transparent))}
+.center-watch.is-active .hwatch__ticks{animation-duration:3.2s}
+.center-watch.is-active .hwatch__ringseg{animation-duration:4.5s}
+.center-watch.is-active .hwatch__glow{filter:blur(10px) brightness(1.7)}
+.center-watch.is-idle .hwatch__face{animation:watchPulse 1.9s ease-in-out infinite}
+.watch-hint{position:absolute;left:50%;bottom:14px;translate:-50% 0;z-index:7;
+  margin:0;padding:.34rem 1rem;border-radius:999px;white-space:nowrap;
+  background:rgba(2,18,6,.78);border:1px solid rgba(124,252,0,.45);
+  color:#d9f99d;font-weight:800;letter-spacing:.05em;font-size:.88rem;
+  text-shadow:0 2px 12px rgba(0,0,0,.9);pointer-events:none;
+  animation:hintPulse 2.4s ease-in-out infinite}
+/* Selector: orbit floats above the same centred disc */
+.selector{justify-content:flex-start;padding-top:clamp(3.2rem,11svh,6.2rem);padding-bottom:0}
+.selector.is-growing .orbit-stage{opacity:.25;transition:opacity .5s ease}
+.hero--grow .center-watch{filter:brightness(1.35)}
+
+/* ---------- Precise frame timing: short crossfades, real easing ---------- */
+.char-seq{transform-origin:50% 92%}
+.char-seq>.char-main{transition:opacity .11s linear}
+.char-seq>.char-swing{z-index:3;opacity:0;pointer-events:none}
+.seq--materialize>.char-idle{animation-duration:1.4s}
+.seq--move{animation-duration:1.5s}
+/* Anticipation: slow coil + squash, hold beat, aura ignites ground-up */
+.seq--windup>.char-idle,.seq--swing>.char-idle,.seq--throw>.char-idle{opacity:0}
+.seq--windup>.char-windup{opacity:1}
+.seq--windup{animation:windupPrecise .9s cubic-bezier(.45,.05,.35,1) both}
+@keyframes windupPrecise{
+  0%{transform:translate(0,0) scale(1,1) rotate(0)}
+  38%{transform:translate(-14px,10px) scale(1.018,.945) rotate(-1.5deg)}
+  62%{transform:translate(-18px,12px) scale(1.022,.938) rotate(-1.8deg)}
+  82%{transform:translate(-17px,10px) scale(1.016,.95) rotate(-1.6deg)}
+  100%{transform:translate(-18px,11px) scale(1.02,.942) rotate(-1.8deg)}}
+/* Explosive swing: stretch + skew, ghosts trail the arm arc */
+.seq--swing{animation:swingLunge .23s cubic-bezier(.55,0,.85,.36) both}
+@keyframes swingLunge{
+  0%{transform:translate(-18px,11px) scale(1.02,.942) rotate(-1.8deg)}
+  100%{transform:translate(6px,-4px) scale(1.035,.985) rotate(.9deg) skewX(-2.2deg)}}
+.seq--swing>.char-windup{animation:frameOutFast .13s ease-in both;transition:none}
+.seq--swing>.char-swing{animation:frameInFast .16s cubic-bezier(.2,.9,.3,1) both;transition:none}
+@keyframes frameOutFast{0%{opacity:1;filter:none}
+  100%{opacity:0;transform:translateX(16px) rotate(1.6deg);filter:blur(5px) brightness(1.6)}}
+@keyframes frameInFast{0%{opacity:0;transform:translateX(-22px) rotate(-2deg);filter:blur(6px) brightness(1.7)}
+  100%{opacity:1;transform:none;filter:none}}
+/* Release: follow-through overshoot, then settle */
+.seq--throw{animation:releaseOvershoot .22s cubic-bezier(.16,1.4,.3,1) both}
+@keyframes releaseOvershoot{
+  0%{transform:translate(6px,-4px) scale(1.035,.985) rotate(.9deg) skewX(-2.2deg)}
+  62%{transform:translate(27px,-7px) scale(1.012,.995) rotate(1.9deg) skewX(-.8deg)}
+  100%{transform:translate(15px,-2px) scale(1,1) rotate(.7deg)}}
+.seq--throw>.char-swing{animation:frameOutFast .14s ease-in both;transition:none}
+.seq--throw>.char-action{animation:frameInFast .15s cubic-bezier(.2,.9,.3,1) both;transition:none}
+.seq--swing>.char-ghost--a{animation:ghostArc .23s ease-out both!important}
+.seq--swing>.char-ghost--b{animation:ghostArc .23s ease-out .05s both!important}
+.seq--throw>.char-ghost--b{animation:ghostArc .22s ease-out both!important}
+.seq--throw>.char-ghost--c{animation:ghostArc .22s ease-out .05s both!important}
+@keyframes ghostArc{
+  0%{opacity:.45;transform:translateX(-16px) rotate(-2deg) skewX(-3deg);
+     filter:blur(4px) brightness(1.8) saturate(1.5)}
+  100%{opacity:0;transform:translateX(30px) rotate(2.2deg) skewX(1deg);
+     filter:blur(9px) brightness(2)}}
+.char-ghost{display:block!important}
+/* Follow-through hold + recoil settle while disaster lands */
+.seq--flight{transform:translate(15px,-2px) rotate(.7deg)}
+.seq--flight>.char-action,.seq--impact>.char-action{opacity:1}
+.seq--impact{animation:impactSettle 1.1s cubic-bezier(.22,1.25,.36,1) both}
+@keyframes impactSettle{
+  0%{transform:translate(15px,-2px) rotate(.7deg)}
+  18%{transform:translate(5px,3px) scale(1.01,.99) rotate(-.5deg)}
+  46%{transform:translate(10px,-3px) rotate(.3deg)}
+  100%{transform:translate(8px,0) rotate(0)}}
+.seq--victory{animation-duration:2s}
+.move-label{animation-duration:2.15s}
+.hero--windup .move-label,.hero--swing .move-label,
+.hero--throw .move-label,.hero--flight .move-label{animation-duration:2.15s}
+.hero--swing .haunted__tint,.hero--throw .haunted__tint{opacity:1.3}
+.stage__char.is-levitating{animation-duration:3.3s}
+@keyframes levitate{
+  0%{translate:0 0}26%{translate:0 -20px}44%{translate:0 -27px}
+  60%{translate:0 -24px}80%{translate:0 -17px}100%{translate:0 -10px}}
+
+/* ---------- Flash move: series-style release/impact flash ---------- */
+.flashmove{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden}
+.flashmove__core{position:absolute;left:54%;top:42%;width:88vmin;height:88vmin;
+  translate:-50% -50%;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#fff 0%,color-mix(in srgb,var(--accent) 72%,#fff) 16%,
+    color-mix(in srgb,var(--primary) 55%,transparent) 38%,transparent 68%);
+  -webkit-mask-image:radial-gradient(circle,#000 0%,transparent 70%);
+          mask-image:radial-gradient(circle,#000 0%,transparent 70%)}
+.flashmove--throw .flashmove__core{animation:flashCore .42s cubic-bezier(.12,.8,.3,1) both}
+.flashmove--impact .flashmove__core{left:66%;top:62%;animation:flashCore .55s cubic-bezier(.12,.8,.3,1) both}
+@keyframes flashCore{0%{opacity:0;scale:.35}16%{opacity:.9;scale:1}
+  100%{opacity:0;scale:1.65}}
+.flashmove__lines{position:absolute;left:54%;top:42%;width:165vmax;height:165vmax;
+  translate:-50% -50%;border-radius:50%;opacity:0;
+  background:repeating-conic-gradient(from 0deg,
+    color-mix(in srgb,var(--primary) 34%,transparent) 0deg 1deg,transparent 1deg 6deg);
+  -webkit-mask-image:radial-gradient(circle,transparent 17%,#000 34%,transparent 63%);
+          mask-image:radial-gradient(circle,transparent 17%,#000 34%,transparent 63%)}
+.flashmove--throw .flashmove__lines{animation:flashLines .45s cubic-bezier(.12,.8,.3,1) both}
+.flashmove--impact .flashmove__lines{left:66%;top:62%;animation:flashLines .6s cubic-bezier(.12,.8,.3,1) both}
+@keyframes flashLines{0%{opacity:0;rotate:0deg;scale:.82}22%{opacity:.95}
+  100%{opacity:0;rotate:14deg;scale:1.12}}
+.flashmove__vignette{position:absolute;inset:0;opacity:0;
+  background:radial-gradient(92% 82% at 54% 44%,transparent 52%,
+    color-mix(in srgb,var(--primary) 38%,transparent) 100%)}
+.flashmove--throw .flashmove__vignette{animation:flashVig .45s ease-out both}
+.flashmove--impact .flashmove__vignette{animation:flashVig .6s ease-out both}
+@keyframes flashVig{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+
+@media (max-width:1120px){
+  .hero{--char-h:min(52svh,560px)}
+  .selector{padding-top:2.2rem}
+  .watch-hint{bottom:10px;font-size:.8rem}
+}
+@media (max-width:680px){
+  .hero{--char-h:min(46svh,440px)}
+  .center-watch{--disc:min(300px,80vw);height:150px;bottom:-8px}
+  .center-watch .hwatch__beam{height:190px}
+  .selector{padding-top:1.2rem}
+  .watch-hint{bottom:2px;max-width:94vw;white-space:normal;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .seq--swing,.seq--throw,.flashmove__core,.flashmove__lines,.flashmove__vignette{animation:none}
+  .flashmove{display:none}
+}
+/* Watch must receive clicks in every phase: overlays pass through */
+.selector{pointer-events:none}
+.orbit-item{pointer-events:auto}
+.stage__char,.move-label{pointer-events:none}
+
+/* =====================================================================
+   V12 — wide watch between the cards, ONLY while switching; hero
+   emerges and fights a pro combo: aura power-up → throw disaster →
+   dash signature strike. (Hand removed in V13 — see below.)
+   ===================================================================== */
+/* Wider disc filling the gap between the cards, centred in the stage */
+.center-watch{--disc:min(438px,92vw);width:min(500px,100%);height:196px;bottom:-16px}
+.center-watch .hwatch__glow{width:min(486px,96vw);height:112px}
+.center-watch .hwatch__beam{width:262px;height:262px}
+.hwatch__ticks{animation-duration:22s}              /* rings keep rotating */
+.hwatch__ringseg{animation-duration:11s}
+.hero--hologram .hwatch__ticks{animation-duration:5s}
+.hero--hologram .hwatch__ringseg{animation-duration:4s}
+/* No watch under the hero any more: taller character, ground glow only */
+.hero{--char-h:min(67svh,700px,calc(100svh - 212px))}
+.stage__ground{bottom:3.5%;opacity:.8}
+.selector{padding-top:clamp(2.6rem,9svh,5.2rem)}
+/* ---------- Emerge from the light ---------- */
+.emerge-light{position:absolute;inset:0;z-index:6;pointer-events:none}
+.emerge-light__core{position:absolute;left:50%;top:46%;width:92vmin;height:92vmin;
+  translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(circle,#fff 0%,color-mix(in srgb,var(--accent) 60%,#fff) 18%,
+    color-mix(in srgb,var(--primary) 58%,transparent) 42%,transparent 70%);
+  -webkit-mask-image:radial-gradient(circle,#000 0%,transparent 72%);
+          mask-image:radial-gradient(circle,#000 0%,transparent 72%);
+  animation:emergeCore 1s cubic-bezier(.12,.8,.3,1) both}
+@keyframes emergeCore{0%{opacity:1;scale:.55}38%{opacity:.95;scale:1}
+  100%{opacity:0;scale:1.5}}
+.emerge-light__pillar{position:absolute;left:50%;bottom:2%;width:250px;height:78%;
+  translate:-50% 0;
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--primary) 26%,transparent) 34%,
+    color-mix(in srgb,var(--accent) 55%,transparent) 82%,#fff);
+  clip-path:polygon(41% 0,59% 0,94% 100%,6% 100%);filter:blur(8px);
+  animation:emergePillar 1s cubic-bezier(.12,.8,.3,1) both}
+@keyframes emergePillar{0%{opacity:1;scale:1 1}100%{opacity:0;scale:1.5 1.06}}
+.emerge-light__ring{position:absolute;left:50%;bottom:5%;width:320px;height:92px;
+  translate:-50% 0;border-radius:50%;border:4px solid var(--primary);
+  box-shadow:0 0 40px var(--glow),inset 0 0 32px var(--glow);
+  animation:emergeRing 1s cubic-bezier(.12,.8,.3,1) both}
+@keyframes emergeRing{0%{opacity:1;scale:.5}100%{opacity:0;scale:2.3}}
+.seq--emerge>.char-idle{animation:materializeIn 1s cubic-bezier(.22,1,.36,1) both}
+
+/* ---------- Aura power-up pose ---------- */
+.char-seq>.char-aura,.char-seq>.char-strike{z-index:3;opacity:0;pointer-events:none}
+.seq--aura>.char-idle{opacity:0}
+.seq--aura>.char-aura{opacity:1}
+.seq--aura{animation:auraRise 1.5s cubic-bezier(.34,1.25,.4,1) both}
+@keyframes auraRise{
+  0%{transform:translateY(16px) scale(.96);filter:brightness(1.7) blur(3px)}
+  30%{transform:translateY(-30px) scale(1.03) rotate(-.6deg);filter:brightness(1.3)}
+  52%{transform:translateY(-22px) scale(1.015) rotate(.5deg);filter:brightness(1.16)}
+  74%{transform:translateY(-28px) scale(1.025) rotate(-.4deg)}
+  100%{transform:translateY(-14px) scale(1.005);filter:none}}
+.hero--aura .haunted__tint{opacity:1.3}
+.hero--aura .stage__shadow{scale:.7;opacity:.48;animation:none}
+.stage__char.is-levitating{animation-duration:5.45s}
+
+/* ---------- Dash signature strike ---------- */
+.seq--strike>.char-action,.seq--strike>.char-idle{opacity:0}
+.seq--strike>.char-strike{opacity:1}
+.seq--strike{animation:dashStrike 1s cubic-bezier(.22,1,.36,1) both}
+@keyframes dashStrike{
+  0%{transform:translateX(8px) rotate(0);filter:none}
+  16%{transform:translateX(-26px) translateY(4px) scale(1.015,.97) rotate(-1.6deg)}
+  34%{transform:translateX(88px) translateY(-8px) scale(1.045) rotate(1.8deg) skewX(-3deg);
+      filter:brightness(1.35)}
+  52%{transform:translateX(78px) translateY(-4px) scale(1.03) rotate(1deg)}
+  72%{transform:translateX(30px) translateY(-2px) rotate(.4deg)}
+  100%{transform:translateX(6px) translateY(0) rotate(0);filter:none}}
+.seq--strike>.char-ghost--strike{animation:strikeGhost 1s ease-out both!important}
+@keyframes strikeGhost{
+  0%,18%{opacity:0;transform:translateX(-20px)}
+  36%{opacity:.5;transform:translateX(46px) skewX(-5deg);
+      filter:blur(5px) brightness(1.9) saturate(1.5)}
+  70%,100%{opacity:0;transform:translateX(84px) skewX(-2deg);filter:blur(9px) brightness(2)}}
+.strike-fx{position:absolute;inset:0;z-index:7;pointer-events:none}
+.strike-fx__slash{position:absolute;left:46%;top:30%;width:62%;height:15px;
+  border-radius:99px;opacity:0;transform:rotate(-26deg);
+  background:linear-gradient(90deg,transparent,#fff 40%,var(--primary) 70%,transparent);
+  box-shadow:0 0 40px var(--glow);animation:strikeSlash 1s cubic-bezier(.12,.8,.3,1) both}
+.strike-fx__slash--b{top:46%;transform:rotate(-18deg);animation-delay:.09s;height:10px}
+@keyframes strikeSlash{0%,24%{opacity:0;translate:-38% 0;scale:.4 1}
+  42%{opacity:1;translate:6% 0;scale:1.12 1}
+  66%,100%{opacity:0;translate:44% 0;scale:.7 1}}
+.strike-fx__burst{position:absolute;left:78%;top:52%;width:330px;height:330px;
+  translate:-50% -50%;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#fff 0%,color-mix(in srgb,var(--accent) 70%,#fff) 18%,
+    color-mix(in srgb,var(--primary) 55%,transparent) 44%,transparent 70%);
+  -webkit-mask-image:radial-gradient(circle,#000 0%,transparent 72%);
+          mask-image:radial-gradient(circle,#000 0%,transparent 72%);
+  animation:strikeBurst 1s cubic-bezier(.12,.8,.3,1) both}
+@keyframes strikeBurst{0%,30%{opacity:0;scale:.35}46%{opacity:1;scale:1}
+  100%{opacity:0;scale:1.7}}
+.strike-fx__ring{position:absolute;left:78%;bottom:7%;width:210px;height:60px;
+  translate:-50% 0;border-radius:50%;opacity:0;border:4px solid var(--primary);
+  box-shadow:0 0 34px var(--glow),inset 0 0 26px var(--glow);
+  animation:strikeRing 1s cubic-bezier(.12,.8,.3,1) both}
+@keyframes strikeRing{0%,34%{opacity:0;scale:.4}50%{opacity:1}
+  100%{opacity:0;scale:2.4}}
+.hero--strike .haunted{animation:bgImpactShake .55s cubic-bezier(.36,.07,.19,.97) .3s both}
+.hero--strike .haunted__tint{opacity:1.32}
+.hero--strike .stage__shadow{scale:.8;opacity:.6;animation:none}
+.flashmove--strike .flashmove__core{left:66%;top:54%;animation:flashCore .55s cubic-bezier(.12,.8,.3,1) .3s both}
+.flashmove--strike .flashmove__lines{left:66%;top:54%;animation:flashLines .6s cubic-bezier(.12,.8,.3,1) .3s both}
+.flashmove--strike .flashmove__vignette{animation:flashVig .6s ease-out .3s both}
+.move-label{animation-duration:2.4s}
+.hero--aura .move-label,.hero--strike .move-label{animation-duration:2.4s}
+
+/* Idle: no watch — hint pill above the roster */
+.idle-hint{position:absolute;left:50%;bottom:104px;translate:-50% 0;z-index:7;
+  margin:0;padding:.36rem 1.05rem;border-radius:999px;white-space:nowrap;
+  background:rgba(2,18,6,.78);border:1px solid rgba(124,252,0,.45);
+  color:#d9f99d;font-weight:800;letter-spacing:.04em;font-size:.86rem;
+  text-shadow:0 2px 12px rgba(0,0,0,.9);pointer-events:none;
+  animation:hintPulse 2.6s ease-in-out infinite}
+
+/* Still previews: freeze aura/strike at their money moment */
+.hero--still .seq--aura,.hero--still .seq--strike,
+.hero--still .strike-fx__slash,.hero--still .strike-fx__burst,
+.hero--still .strike-fx__ring{animation-delay:-.42s;animation-play-state:paused}
+.hero--still .emerge-light__core,.hero--still .emerge-light__pillar,
+.hero--still .emerge-light__ring{animation-delay:-.3s;animation-play-state:paused}
+
+@media (min-width:1121px) and (max-height:860px){
+  .hero{--char-h:min(66svh,calc(100svh - 206px))}
+  .center-watch{height:186px}
+  .idle-hint{bottom:96px}
+}
+@media (max-width:1120px){
+  .hero{--char-h:min(54svh,580px)}
+  .idle-hint{bottom:96px;white-space:normal;text-align:center;max-width:92vw}
+}
+@media (max-width:680px){
+  .hero{--char-h:min(48svh,460px)}
+  .center-watch{--disc:min(316px,84vw);height:158px}
+  .strike-fx__burst{left:72%}
+}
+@media (prefers-reduced-motion:reduce){
+  .emerge-light__core,.emerge-light__pillar,.emerge-light__ring{animation:none}
+}
+
+/* =====================================================================
+   V13 — NO HAND. Watch at exact DISPLAY CENTRE with EQUAL gaps to the
+   left text card and right stats card (symmetric grid: equal panel
+   widths + symmetric padding ⇒ stage centre = viewport centre).
+   The chosen hologram flies to centre, charges and BLASTS; the hero
+   emerges from the blast. Smoother combo crossfades.
+   ===================================================================== */
+@media (min-width:1121px){
+  .hero{--panel:clamp(320px,19vw,380px);
+    grid-template-columns:var(--panel) minmax(0,1fr) var(--panel);
+    column-gap:0;padding-inline:clamp(56px,4.7vw,88px)}
+  .hero__copy,.hero__side{width:100%}
+  .hero__copy h1{font-size:clamp(2.2rem,min(3.35vw,7svh),3.6rem)}
+  .desc{font-size:.96rem}
+}
+/* Disc sized to the centred gap with balanced breathing room both sides */
+.center-watch{--disc:clamp(326px,24vw,372px);width:min(520px,100%)} /* projected disc ≈1.35× --disc (perspective) */
+.center-watch .hwatch__glow{width:min(470px,96vw)}
+.atmosphere__glow{left:50%}
+.flashmove__core,.flashmove__lines{left:50%}
+.flashmove__vignette{background:radial-gradient(92% 82% at 50% 44%,transparent 52%,
+  color-mix(in srgb,var(--primary) 38%,transparent) 100%)}
+/* Smoother pose crossfades (swing/throw keep their fast frame swaps) */
+.char-seq>.char-main{transition:opacity .2s cubic-bezier(.4,0,.2,1)}
+.seq--idle>.char-main{transition:opacity .6s ease}
+
+/* ---------- Hologram blast emergence (no hand) ---------- */
+.selector.is-blasting{pointer-events:none}
+.selector.is-blasting .orbit-ring{animation:orbitRingBlast 1.35s cubic-bezier(.4,0,.2,1) both}
+@keyframes orbitRingBlast{0%,52%{opacity:1;scale:1}
+  100%{opacity:0;scale:1.35;filter:blur(4px) brightness(2)}}
+.selector.is-blasting .orbit-name{animation:orbitNameOut .4s ease both}
+@keyframes orbitNameOut{to{opacity:0;transform:translateY(6px)}}
+/* Chosen hologram: flies to centre, charges/pulses, then BLASTS */
+.orbit-item.is-blasting{animation:holoBlast 1.35s cubic-bezier(.3,.7,.3,1) both;will-change:transform,opacity,filter}
+@keyframes holoBlast{
+  0%{transform:translate(calc(-50% + var(--ox)),calc(-50% + var(--oy))) scale(var(--os));opacity:1}
+  30%{transform:translate(-50%,-58%) scale(1.85);opacity:1;
+      filter:brightness(1.5) drop-shadow(0 0 34px var(--c))}
+  42%{transform:translate(-50%,-58%) scale(1.72);filter:brightness(1.9) drop-shadow(0 0 48px var(--c))}
+  52%{transform:translate(-50%,-58%) scale(1.95);filter:brightness(2.6) drop-shadow(0 0 64px var(--c))}
+  60%{transform:translate(-50%,-58%) scale(2.3);opacity:1;
+      filter:brightness(4) blur(1px) drop-shadow(0 0 90px var(--c))}
+  78%{transform:translate(-50%,-58%) scale(3.4);opacity:.55;
+      filter:brightness(4.5) blur(10px) drop-shadow(0 0 110px var(--c))}
+  100%{transform:translate(-50%,-58%) scale(4.2);opacity:0;
+       filter:brightness(5) blur(18px)}}
+/* The other holograms scatter outward and fade in the blast */
+.orbit-item.is-scattering{animation:holoScatter 1.35s cubic-bezier(.3,.7,.3,1) both}
+@keyframes holoScatter{
+  0%{transform:translate(calc(-50% + var(--ox)),calc(-50% + var(--oy))) scale(var(--os));opacity:.85}
+  45%{opacity:.7}
+  100%{transform:translate(calc(-50% + var(--ox)*1.9),calc(-50% + var(--oy)*2.2 - 46px)) scale(calc(var(--os)*.55));
+       opacity:0;filter:blur(7px) brightness(2.2)}}
+/* Ben hologram blasts the same way when Ben is picked */
+.ben-holo.is-blasting{animation:benBlast 1.35s cubic-bezier(.3,.7,.3,1) both}
+@keyframes benBlast{
+  0%{transform:translateY(0) scale(1);opacity:1}
+  30%{transform:translateY(-16px) scale(1.32);filter:brightness(1.6) drop-shadow(0 0 40px rgba(124,252,0,.9))}
+  52%{transform:translateY(-18px) scale(1.42);filter:brightness(2.8) drop-shadow(0 0 70px rgba(124,252,0,1))}
+  78%{transform:translateY(-20px) scale(2.1);opacity:.5;filter:brightness(4) blur(9px)}
+  100%{transform:translateY(-22px) scale(2.6);opacity:0;filter:brightness(5) blur(16px)}}
+/* Watch charges with the hologram, then dissolves in the blast light */
+.hero--blast .center-watch{animation:watchBlastOut 1.35s cubic-bezier(.3,.7,.3,1) both}
+@keyframes watchBlastOut{
+  0%,44%{transform:none;opacity:1;filter:none}
+  56%{transform:scale(1.015);opacity:1;
+      filter:brightness(1.9) saturate(1.35) drop-shadow(0 0 52px var(--glow))}
+  72%{transform:scale(1.05);opacity:.75;filter:brightness(2.6) blur(3px)}
+  100%{transform:scale(1.1);opacity:0;filter:brightness(3) blur(10px)}}
+.hero--blast .hwatch__ticks{animation-duration:2.4s}
+.hero--blast .hwatch__ringseg{animation-duration:1.8s}
+/* Blast light, pillar, rings, shockwave and sparks — aura coloured */
+.blast-scene{position:absolute;inset:0;z-index:9;pointer-events:none}
+.blast-light{position:absolute;left:50%;top:36%;width:720px;height:720px;
+  translate:-50% -50%;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#fff 0%,color-mix(in srgb,var(--accent) 62%,#fff) 16%,
+    color-mix(in srgb,var(--primary) 82%,transparent) 36%,
+    color-mix(in srgb,var(--primary) 34%,transparent) 56%,transparent 72%);
+  -webkit-mask-image:radial-gradient(circle,#000 0%,transparent 72%);
+          mask-image:radial-gradient(circle,#000 0%,transparent 72%);
+  animation:blastLight 1.35s cubic-bezier(.12,.8,.3,1) both}
+@keyframes blastLight{0%,52%{opacity:0;scale:.32}
+  62%{opacity:.95;scale:1}84%{opacity:.7;scale:1.3}100%{opacity:0;scale:1.58}}
+.blast-light__pillar{position:absolute;left:50%;bottom:4%;width:220px;height:82%;
+  translate:-50% 0;opacity:0;
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--primary) 24%,transparent) 32%,
+    color-mix(in srgb,var(--accent) 55%,transparent) 80%,#fff);
+  clip-path:polygon(41% 0,59% 0,92% 100%,8% 100%);filter:blur(11px);
+  animation:blastPillar 1.35s cubic-bezier(.12,.8,.3,1) both}
+@keyframes blastPillar{0%,54%{opacity:0;scale:.6 0}66%{opacity:1;scale:1 1}
+  100%{opacity:0;scale:1.4 1.08}}
+.blast-ring{position:absolute;left:50%;bottom:9%;width:300px;height:88px;
+  translate:-50% 0;border-radius:50%;opacity:0;
+  border:4px solid color-mix(in srgb,var(--primary) 85%,#fff);
+  box-shadow:0 0 42px var(--glow),inset 0 0 32px var(--glow);
+  animation:blastRingOut 1.35s cubic-bezier(.12,.8,.3,1) both}
+.blast-ring--late{animation-delay:.14s;border-color:rgba(255,255,255,.92)}
+@keyframes blastRingOut{0%,54%{opacity:0;scale:.42}
+  64%{opacity:1}100%{opacity:0;scale:2.6}}
+.blast-shock{position:absolute;left:50%;top:36%;width:180px;height:180px;
+  translate:-50% -50%;border-radius:50%;opacity:0;
+  border:3px solid color-mix(in srgb,var(--primary) 80%,#fff);
+  box-shadow:0 0 44px var(--glow),inset 0 0 36px var(--glow);
+  animation:blastShock 1.35s cubic-bezier(.12,.8,.3,1) both}
+@keyframes blastShock{0%,56%{opacity:0;scale:.3}
+  66%{opacity:.95}100%{opacity:0;scale:4.6}}
+.blast-spark{position:absolute;left:50%;top:36%;width:var(--s);height:var(--s);
+  border-radius:50%;opacity:0;background:#fff;
+  box-shadow:0 0 16px var(--primary),0 0 30px var(--glow);
+  animation:blastSpark 1.35s cubic-bezier(.12,.8,.3,1) both;animation-delay:var(--delay)}
+@keyframes blastSpark{0%,56%{opacity:0;transform:rotate(var(--a)) translateX(0) scale(1.6)}
+  64%{opacity:1}
+  100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d)) scale(.12)}}
+/* Still preview: freeze the blast at its money moment */
+.hero--still .blast-light,.hero--still .blast-light__pillar,.hero--still .blast-ring,
+.hero--still .blast-shock,.hero--still .blast-spark,.hero--still .orbit-item.is-blasting,
+.hero--still .orbit-item.is-scattering,.hero--still .ben-holo.is-blasting,
+.hero--still .hero--blast .center-watch,.hero--still .center-watch.is-blasting{
+  animation-delay:-.79s;animation-play-state:paused}
+@media (max-width:680px){
+  .center-watch{--disc:min(240px,62vw)}
+  .blast-light{width:520px;height:520px}
+}
+@media (prefers-reduced-motion:reduce){
+  .blast-scene{display:none}
+  .orbit-item.is-blasting,.orbit-item.is-scattering,.ben-holo.is-blasting,
+  .hero--blast .center-watch{animation:none}
+}
+
+/* =====================================================================
+   V14 — REAL spike-shock blast (NO cartoon light cone/pillar pouring
+   before the blast), destructible ruin pillar, action-scene background.
+   ===================================================================== */
+/* Kill every soft light cone / pillar / beam from earlier versions */
+.hwatch__beam,.blast-light,.blast-light__pillar,.emerge-light__pillar,
+.emerge-light__core{display:none!important}
+
+/* --- Charge: hologram stays SMALL, tense jitter, dimming (no glow pour) --- */
+.orbit-item.is-blasting{animation:holoSpikeCharge 1.25s cubic-bezier(.3,.7,.3,1) both}
+@keyframes holoSpikeCharge{
+  0%{transform:translate(calc(-50% + var(--ox)),calc(-50% + var(--oy))) scale(var(--os));opacity:1}
+  26%{transform:translate(-50%,-56%) scale(1.12);opacity:1;filter:brightness(1.05) drop-shadow(0 0 10px var(--c))}
+  38%{transform:translate(calc(-50% + 2px),-56%) scale(1.08);filter:brightness(.82) drop-shadow(0 0 6px var(--c))}
+  46%{transform:translate(calc(-50% - 3px),calc(-56% + 2px)) scale(1.14);filter:brightness(1.15) drop-shadow(0 0 14px var(--c))}
+  54%{transform:translate(calc(-50% + 3px),-56%) scale(1.05);filter:brightness(.7) drop-shadow(0 0 4px var(--c))}
+  58%{transform:translate(-50%,-56%) scale(1.18);opacity:1;filter:brightness(2.2) drop-shadow(0 0 22px var(--c))}
+  62%,100%{transform:translate(-50%,-56%) scale(.4);opacity:0;filter:brightness(3) blur(3px)}}
+.ben-holo.is-blasting{animation:benSpikeCharge 1.25s cubic-bezier(.3,.7,.3,1) both}
+@keyframes benSpikeCharge{
+  0%{transform:translateY(0) scale(1);opacity:1}
+  30%{transform:translateY(-8px) scale(1.06);filter:brightness(.9)}
+  44%{transform:translate(3px,-8px) scale(1.02);filter:brightness(.72)}
+  54%{transform:translate(-3px,-6px) scale(1.09);filter:brightness(1.1)}
+  58%{transform:translateY(-8px) scale(1.14);opacity:1;filter:brightness(2.2)}
+  62%,100%{transform:translateY(-8px) scale(.4);opacity:0;filter:brightness(3) blur(3px)}}
+.orbit-item.is-scattering{animation:holoScatterHard 1.25s cubic-bezier(.3,.7,.3,1) both}
+@keyframes holoScatterHard{
+  0%,56%{transform:translate(calc(-50% + var(--ox)),calc(-50% + var(--oy))) scale(var(--os));opacity:.8}
+  100%{transform:translate(calc(-50% + var(--ox)*2.3),calc(-50% + var(--oy)*2.6 - 60px)) scale(calc(var(--os)*.4));
+       opacity:0;filter:blur(6px) brightness(1.8)}}
+.selector.is-blasting .orbit-ring{animation:orbitRingSpike 1.25s ease both}
+@keyframes orbitRingSpike{0%,56%{opacity:1;scale:1}72%{opacity:.5;scale:1.22}100%{opacity:0;scale:1.45;filter:blur(3px)}}
+/* Watch: solid until the instant, then shatters/dissolves fast */
+.hero--blast .center-watch{animation:watchShatter 1.25s cubic-bezier(.3,.7,.3,1) both}
+@keyframes watchShatter{
+  0%,56%{transform:none;opacity:1;filter:none}
+  60%{transform:scale(1.02);opacity:1;filter:brightness(2.4) saturate(1.2)}
+  74%{transform:scale(1.09) translateY(6px);opacity:.45;filter:brightness(1.6) blur(4px)}
+  100%{transform:scale(1.16) translateY(14px);opacity:0;filter:brightness(1.2) blur(9px)}}
+
+/* --- Spike shock scene --- */
+.blast-scene{z-index:9}
+.charge-mote{position:absolute;left:50%;top:38%;width:5px;height:5px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 10px var(--primary);opacity:0;
+  animation:chargeIn .72s cubic-bezier(.55,0,.85,.36) var(--delay) both}
+@keyframes chargeIn{
+  0%{opacity:0;transform:rotate(var(--a)) translateX(var(--d)) scale(1)}
+  18%{opacity:.95}
+  100%{opacity:0;transform:rotate(var(--a)) translateX(14px) scale(.25)}}
+.spike-shard{position:absolute;left:50%;top:38%;width:var(--len);height:9px;opacity:0;
+  transform-origin:0 50%;
+  clip-path:polygon(0 18%,100% 50%,0 82%,7% 50%);
+  background:linear-gradient(90deg,#fff 0%,var(--accent) 26%,var(--primary) 62%,transparent 100%);
+  filter:drop-shadow(0 0 9px var(--glow));
+  animation:spikeOut 1.25s cubic-bezier(.08,.85,.25,1) var(--delay) both}
+@keyframes spikeOut{
+  0%,57%{opacity:0;transform:rotate(var(--a)) translateX(6px) scaleX(.08) scaleY(1.5)}
+  61%{opacity:1;transform:rotate(var(--a)) translateX(16px) scaleX(1) scaleY(1)}
+  82%{opacity:.75;transform:rotate(var(--a)) translateX(46px) scaleX(1.18) scaleY(.55)}
+  100%{opacity:0;transform:rotate(var(--a)) translateX(74px) scaleX(1.3) scaleY(.2)}}
+.spike-shard--emerge{top:42%;animation:spikeEmerge .75s cubic-bezier(.08,.85,.25,1) both}
+@keyframes spikeEmerge{
+  0%{opacity:1;transform:rotate(var(--a)) translateX(10px) scaleX(1)}
+  100%{opacity:0;transform:rotate(var(--a)) translateX(64px) scaleX(1.35) scaleY(.25)}}
+.blast-flash{position:absolute;left:50%;top:38%;width:340px;height:340px;translate:-50% -50%;
+  border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(circle,#fff 0%,color-mix(in srgb,var(--accent) 70%,#fff) 24%,transparent 62%);
+  animation:blastFlashInstant 1.25s ease-out both}
+@keyframes blastFlashInstant{0%,57%{opacity:0;scale:.35}60%{opacity:.95;scale:1}72%{opacity:.28;scale:1.5}100%{opacity:0;scale:1.9}}
+.blast-ring,.blast-shock,.blast-spark{animation-duration:1.25s}
+.blast-ring{top:auto;bottom:9%}
+@keyframes blastRingOut{0%,57%{opacity:0;scale:.42}64%{opacity:1}100%{opacity:0;scale:2.7}}
+.blast-shock{top:38%}
+@keyframes blastShock{0%,57%{opacity:0;scale:.3}64%{opacity:.95}100%{opacity:0;scale:4.8}}
+.blast-spark{top:38%}
+@keyframes blastSpark{0%,58%{opacity:0;transform:rotate(var(--a)) translateX(0) scale(1.5)}
+  63%{opacity:1}
+  86%{opacity:.85;transform:rotate(var(--a)) translateX(calc(var(--d)*.82)) translateY(26px) scale(.7)}
+  100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d)) translateY(64px) scale(.15)}}
+
+/* --- Emerge: sudden small → BIG scale with overshoot --- */
+.seq--emerge{animation:spikeScaleIn .75s cubic-bezier(.12,.9,.24,1) both;transform-origin:50% 88%}
+@keyframes spikeScaleIn{
+  0%{transform:scale(.25) translateY(26px);filter:brightness(2.6) saturate(.5)}
+  52%{transform:scale(1.05) translateY(-4px);filter:brightness(1.35)}
+  74%{transform:scale(.985) translateY(1px);filter:brightness(1.08)}
+  100%{transform:scale(1) translateY(0);filter:none}}
+.seq--emerge>.char-idle{animation:none;opacity:1}
+.emerge-light__ring{animation-duration:.75s}
+
+/* --- Action-scene background (environment per character move) --- */
+.scene-fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;
+  opacity:0;transition:opacity 1.1s cubic-bezier(.4,0,.2,1)}
+.scene-fx.is-on{opacity:1}
+.scene-fx__wash{position:absolute;inset:0;
+  background:radial-gradient(78% 66% at 50% 46%,transparent 30%,
+    color-mix(in srgb,var(--primary) 30%,transparent) 78%,
+    color-mix(in srgb,var(--deep) 72%,transparent) 100%)}
+.scene-fx__edges{position:absolute;inset:0;
+  box-shadow:inset 0 0 150px 34px color-mix(in srgb,var(--primary) 42%,transparent),
+             inset 0 -90px 120px color-mix(in srgb,var(--primary) 30%,transparent)}
+.scene-fx__pattern{position:absolute;inset:-6%;opacity:.5}
+.scene-fx__mote{position:absolute;bottom:-3%;left:var(--x);width:var(--s);height:var(--s);
+  border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--primary);opacity:0;
+  animation:sceneMote 4.8s ease-out var(--delay) infinite}
+@keyframes sceneMote{0%{opacity:0;transform:translate(0,0)}
+  14%{opacity:.95}100%{opacity:0;transform:translate(var(--drift),-72svh)}}
+/* inferno: flame glow from below, rising embers */
+.scene-fx--inferno .scene-fx__wash{background:radial-gradient(86% 62% at 50% 104%,rgba(255,106,0,.52),rgba(185,28,28,.26) 46%,transparent 74%)}
+.scene-fx--inferno .scene-fx__pattern{background:repeating-linear-gradient(96deg,transparent 0 46px,rgba(255,140,0,.07) 46px 52px)}
+/* crystal: frozen pale wash, frost edges, falling shards (motes fall) */
+.scene-fx--crystal .scene-fx__wash{background:radial-gradient(84% 70% at 50% 30%,rgba(204,251,241,.30),rgba(45,212,191,.18) 52%,transparent 80%)}
+.scene-fx--crystal .scene-fx__pattern{background:repeating-linear-gradient(58deg,transparent 0 54px,rgba(204,251,241,.10) 54px 56px),
+  repeating-linear-gradient(-58deg,transparent 0 54px,rgba(45,212,191,.08) 54px 56px)}
+.scene-fx--crystal .scene-fx__mote{animation-name:sceneFall;border-radius:1px;rotate:45deg}
+@keyframes sceneFall{0%{opacity:0;transform:translate(0,-76svh)}16%{opacity:.95}
+  100%{opacity:0;transform:translate(var(--drift),6svh)}}
+/* lightning: storm streaks */
+.scene-fx--lightning .scene-fx__pattern{background:repeating-linear-gradient(102deg,transparent 0 34px,rgba(56,189,248,.13) 34px 37px)}
+.scene-fx--lightning .scene-fx__mote{animation-duration:2.2s;width:calc(var(--s)*3.4);height:2px;border-radius:2px}
+/* tide: underwater caustics + bubbles */
+.scene-fx--tide .scene-fx__wash{background:radial-gradient(88% 76% at 50% 42%,rgba(34,211,238,.26),rgba(21,94,117,.42) 76%,transparent)}
+.scene-fx--tide .scene-fx__pattern{background:repeating-radial-gradient(circle at 30% 20%,transparent 0 42px,rgba(165,243,252,.09) 42px 45px)}
+.scene-fx--tide .scene-fx__mote{background:transparent;border:1.6px solid rgba(207,250,254,.9);box-shadow:none}
+/* phantom: dark spectral mist */
+.scene-fx--phantom .scene-fx__wash{background:radial-gradient(80% 68% at 50% 44%,transparent 22%,rgba(40,8,66,.66) 82%)}
+.scene-fx--phantom .scene-fx__pattern{background:repeating-linear-gradient(88deg,transparent 0 64px,rgba(192,132,252,.08) 64px 74px);filter:blur(2px)}
+/* toxic: green fog */
+.scene-fx--toxic .scene-fx__wash{background:linear-gradient(180deg,transparent 34%,rgba(101,163,13,.34) 88%)}
+.scene-fx--toxic .scene-fx__pattern{filter:blur(3px);background:repeating-linear-gradient(94deg,transparent 0 58px,rgba(132,204,22,.10) 58px 70px)}
+/* titan/feral: dust + quake warmth */
+.scene-fx--titan .scene-fx__wash,.scene-fx--feral .scene-fx__wash{
+  background:radial-gradient(84% 60% at 50% 106%,color-mix(in srgb,var(--primary) 40%,transparent),transparent 72%)}
+.scene-fx--titan .scene-fx__mote,.scene-fx--feral .scene-fx__mote{animation-duration:6.5s;filter:blur(1px)}
+/* circuit/hologram/emerald: tech grid */
+.scene-fx--circuit .scene-fx__pattern,.scene-fx--hologram .scene-fx__pattern,
+.scene-fx--emerald .scene-fx__pattern{
+  background:repeating-linear-gradient(0deg,transparent 0 43px,color-mix(in srgb,var(--primary) 13%,transparent) 43px 45px),
+             repeating-linear-gradient(90deg,transparent 0 43px,color-mix(in srgb,var(--primary) 13%,transparent) 43px 45px);
+  mask-image:radial-gradient(76% 66% at 50% 46%,#000 30%,transparent 82%);
+  -webkit-mask-image:radial-gradient(76% 66% at 50% 46%,#000 30%,transparent 82%)}
+
+/* --- Cinematic camera: subtle zoom aura, punch-in impact, settle idle.
+       Applied to stage only; panels stay stable. --- */
+.stage{transition:transform 1.15s cubic-bezier(.3,.7,.3,1)}
+.hero--aura .stage,.hero--windup .stage{transform:scale(1.035)}
+.hero--flight .stage{transform:scale(1.045)}
+.hero--impact .stage{transform:scale(1.075);transition-duration:.32s}
+.hero--strike .stage{transform:scale(1.05);transition-duration:.5s}
+.hero--victory .stage{transform:scale(1.02)}
+.hero--idle .stage,.hero--intro .stage,.hero--hologram .stage,.hero--blast .stage{transform:scale(1)}
+
+/* Still previews: freeze spike blast / emerge at the money moment */
+.hero--still .spike-shard,.hero--still .blast-flash,.hero--still .blast-ring,
+.hero--still .blast-shock,.hero--still .blast-spark,.hero--still .charge-mote,
+.hero--still .orbit-item.is-blasting,.hero--still .hero--blast .center-watch{
+  animation-delay:-.79s;animation-play-state:paused}
+.hero--still .seq--emerge{animation-delay:-.3s;animation-play-state:paused}
+.hero--still .scene-fx{transition:none}
+@media (prefers-reduced-motion:reduce){
+  .blast-scene,.scene-fx{display:none}
+  .stage{transition:none;transform:none!important}
+  .seq--emerge,.orbit-item.is-blasting,.ben-holo.is-blasting{animation:none}
+}
+
+/* V14 tune: shock rings hard + thin, not cartoon bubbles */
+.blast-shock{width:150px;height:150px;border-width:2px}
+@keyframes blastShock{0%,57%{opacity:0;scale:.3}64%{opacity:.85}100%{opacity:0;scale:2.9}}
+.blast-ring{border-width:3px}
+@keyframes blastRingOut{0%,57%{opacity:0;scale:.42}64%{opacity:.9}100%{opacity:0;scale:2}}
+.hero--still .spike-shard,.hero--still .blast-flash,.hero--still .blast-ring,
+.hero--still .blast-shock,.hero--still .blast-spark,.hero--still .charge-mote,
+.hero--still .orbit-item.is-blasting,.hero--still .hero--blast .center-watch{
+  animation-delay:-.76s;animation-play-state:paused}
+
+.scene-fx__pattern{opacity:.3}
+.scene-fx--crystal .scene-fx__wash{opacity:.75}
